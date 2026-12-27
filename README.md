@@ -13,7 +13,7 @@ npm run check
 npm start
 ```
 
-Open `http://127.0.0.1:4177`. Local state defaults to `.v-data/state.json`. Existing `SESHA_DATA_DIR` deployments remain supported for migration continuity.
+Open `http://127.0.0.1:4177`. Local state remains in `.sesha-data/state.json` unless `SESHA_DATA_DIR` is set; these storage identifiers are retained for deployment compatibility and are not product-facing names.
 
 ## Current deployed investigation workflow
 
@@ -78,7 +78,7 @@ The `/order-exceptions.html` workbench reviews merchant-supplied order JSON for 
 
 ## Email delivery
 
-Configure `V_EMAIL_API_KEY` and `V_EMAIL_FROM` to enable Resend. A user must approve the exact proposal version and recipient. The content hash is checked before sending and an idempotency key is used. Provider acceptance is not proof of inbox delivery.
+Configure `SESHA_EMAIL_API_KEY` and `SESHA_EMAIL_FROM` to enable Resend. A user must approve the exact proposal version and recipient. The content hash is checked before sending and an idempotency key is used. Provider acceptance is not proof of inbox delivery.
 
 ## Current limits
 
@@ -115,9 +115,9 @@ The mathematical methods are bounded decision procedures, not a trained general-
 
 ## Cloudflare production runtime
 
-The production Pages project serves `public/`. Requests under `/api/*` are routed through `functions/api/[[path]].js` to the `v-api` Worker using the `V_API` service binding. The Worker uses a SQLite-backed Durable Object per anonymous browser session; a secure, HTTP-only session cookie separates workspaces. Its Durable Object alarm invokes the bundled Vishn model-free intelligence cycle every minute and advances only registered internal client-proposal work. The public API does not expose a shared global task store.
+The production Pages project serves `public/`. Requests under `/api/*` are routed through `functions/api/[[path]].js` to the `sesha-api` Worker using the `SESHA_API` service binding. The Worker uses a SQLite-backed Durable Object per anonymous browser session; a secure, HTTP-only session cookie separates workspaces. Its Durable Object alarm invokes the bundled Vishn model-free intelligence cycle every minute and advances only registered internal client-proposal work. The public API does not expose a shared global task store.
 
-The Worker entrypoint is `worker.js`; its portable business logic and the exact Vishn decision-engine modules used by the Worker are kept under `core/` and `engine/`. The Worker is deployed as `v-api` with a `STATE` Durable Object binding. Email delivery is disabled until `V_EMAIL_API_KEY` and `V_EMAIL_FROM` are configured as Worker secrets. External communication remains approval-gated.
+The Worker entrypoint is `worker.js`; its portable business logic and the exact Vishn decision-engine modules used by the Worker are kept under `core/` and `engine/`. The Worker is deployed as `sesha-api` with a `STATE` Durable Object binding. Email delivery is disabled until `SESHA_EMAIL_API_KEY` and `SESHA_EMAIL_FROM` are configured as Worker secrets. External communication remains approval-gated.
 
 This is still bounded operational autonomy, not arbitrary business-workflow execution. The current registered specialist chain handles client-proposal intake, requirement extraction, proposal drafting and independent verification. Receivables reconciliation is deterministic and operator-initiated; it does not modify accounting ledgers or contact customers.
 
