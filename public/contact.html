@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta name="description" content="Discuss a bounded VIDH evaluation for merchant order and fulfilment exceptions.">
+  <title>Contact · VIDH |v⟩</title>
+  <link rel="icon" href="/vishn-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <style>
+    .contact-page{max-width:820px;margin:0 auto;padding:58px 32px 88px}
+    .eyebrow{font:11px/1.5 ui-monospace,monospace;letter-spacing:.12em;color:#73766f}
+    h1{max-width:700px;font-size:clamp(38px,6vw,64px);line-height:1.03;letter-spacing:-.055em;font-weight:550;margin:22px 0}
+    h1 em{font-family:Georgia,serif;font-weight:400}
+    .lead{max-width:680px;color:#62665f;font-size:17px;line-height:1.7}
+    .panel{margin:28px 0;padding:22px;border:1px solid #e1e2dc;border-radius:12px;background:#fff}
+    .panel h2{font-size:16px;margin:0 0 10px}
+    .panel p,.panel li{font-size:13px;line-height:1.7;color:#62665f}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+    .action{display:inline-flex;align-items:center;padding:13px 17px;border-radius:8px;background:#20241f;color:white;text-decoration:none;font-size:13px;font-weight:600}
+    .secondary{background:transparent;color:#20241f;border:1px solid #d9dbd3}
+    .notice{padding:15px 17px;border:1px solid #e1e2dc;border-radius:9px;background:#fafaf7;color:#62665f;font-size:12px;line-height:1.7}
+    @media(max-width:680px){.contact-page{padding:36px 18px 60px}}
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-top"><a class="brand" href="/"><img src="/vishn-mark.svg" alt="" width="27" height="27"><span>|v⟩</span></a></div>
+      <div class="side-section"><div class="side-label">WORKSPACE</div>
+        <a class="side-link" href="/">Operations</a>
+        <a class="side-link" href="/orchestrate.html">Business orchestration</a>
+        <a class="side-link" href="/order-exceptions.html">Order exceptions</a>
+        <a class="side-link" href="/pilot.html">Pilot</a>
+      </div>
+    </aside>
+    <main class="main-panel">
+      <header class="chat-header"><div class="header-product"><a href="/" class="header-product-name">|v⟩</a><span class="header-divider">/</span><span class="header-context">Contact</span></div><div class="header-right"><span class="workspace-tag">Pilot enquiries</span></div></header>
+      <section class="contact-page">
+        <div class="eyebrow">VISHN / VIDH EVALUATION</div>
+        <h1>Start with the operational problem.<br><em>Then test the evidence.</em></h1>
+        <p class="lead">VIDH currently reviews merchant-supplied order exports for overdue fulfilment, missing ship commitments, stalled tracking, delivery estimates that have passed, and duplicate order records.</p>
+        <div class="panel">
+          <h2>Request a scoped evaluation</h2>
+          <p>Share the business website and describe the recurring workflow in general terms. The enquiry form is hosted by GitHub and the resulting issue is public.</p>
+          <div class="actions">
+            <a class="action" href="https://github.com/Vishn-AI/Vidh/issues/new?template=pilot-enquiry.yml">Submit a pilot enquiry ↗</a>
+            <a class="action secondary" href="/order-exceptions.html">Inspect the workbench</a>
+          </div>
+        </div>
+        <div class="notice"><strong>Data and capability boundary.</strong> Do not submit customer records, personal data, credentials, confidential operational details or private contact information. The current public workbench reviews supplied CSV/JSON; it does not connect to a live store, contact customers or carriers, modify orders, or independently verify external remediation. A private customer-data environment is not established.</div>
+        <div class="panel">
+          <h2>What happens next</h2>
+          <ol>
+            <li>Confirm whether the workflow fits the current read-only review.</li>
+            <li>Agree a small, synthetic or properly anonymised evaluation sample.</li>
+            <li>Compare findings against a human-reviewed reference and measure accuracy and review effort.</li>
+            <li>Discuss any paid scope only after the deliverable, data boundary and acceptance criteria are clear.</li>
+          </ol>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
