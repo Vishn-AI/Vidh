@@ -1,3 +1,4 @@
+import { orderExceptionCsv, orderExceptionJson } from "./order-exception-export.js";
 const $ = (selector) => document.querySelector(selector);
 const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -12,6 +13,25 @@ $("#as-of").value = [
   String(now.getHours()).padStart(2, "0"),
   String(now.getMinutes()).padStart(2, "0")
 ].join(":");
+
+let lastReviewResult = null;
+const resultsRoot = $("#order-results");
+resultsRoot?.addEventListener("click", (event) => {
+  const button = event.target.closest?.("[data-export-format]");
+  if (!button || !lastReviewResult) return;
+  const format = button.dataset.exportFormat;
+  const isCsv = format === "csv";
+  if (!isCsv && format !== "json") return;
+  const content = isCsv ? orderExceptionCsv(lastReviewResult) : orderExceptionJson(lastReviewResult);
+  const blob = new Blob([content], { type: isCsv ? "text/csv;charset=utf-8" : "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  const safeId = String(lastReviewResult.review_id || "vidh-review").replace(/[^a-zA-Z0-9_-]/g, "") || "vidh-review";
+  link.href = url;
+  link.download = safeId + (isCsv ? "-findings.csv" : "-review.json");
+  link.click();
+  URL.revokeObjectURL(url);
+});
 
 let selectedSourceLabel = "pasted-export";
 $("#orders-file").addEventListener("change", async (event) => {
@@ -150,8 +170,10 @@ async function loadSavedCases() {
 function render(result, savedCases = 0, ingestion = null) {
   const root = $("#order-results");
   const summary = result.summary;
+  lastReviewResult = result;
   root.innerHTML = `
     <div class="order-kicker">REVIEW RESULT / ${escapeHtml(result.review_id)}</div>
+    <div class="order-export-actions"><button class="order-button" type="button" data-export-format="csv">Download findings CSV</button><button class="order-button" type="button" data-export-format="json">Download review JSON</button></div>
     <div class="order-summary">
       <div class="order-stat"><strong>${summary.orders_reviewed}</strong><span>Orders reviewed</span></div>
       <div class="order-stat"><strong>${summary.exceptions_found}</strong><span>Exceptions found</span></div>
