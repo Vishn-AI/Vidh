@@ -1,4 +1,4 @@
-import { runIntelligenceCycle, respondToUser } from "@vishn-ai/core";
+import { runIntelligenceCycle, respondToUser, runIndependentOrchestration } from "@vishn-ai/core";
 import { advanceResponsibility } from "./controller.js";
 
 /**
@@ -251,5 +251,24 @@ export async function respondInWorkspace(store, message) {
       responsibilities: responsibilities.slice(0, 500),
       receivablesAssessments: receivablesAssessments.slice(0, 1)
     }
+  });
+}
+
+
+/**
+ * Run the shared independent business-operations coordinator.
+ * This adapter is deliberately stateless: it does not persist supplied records,
+ * contact customers, mutate ledgers, or execute external actions.
+ */
+export async function orchestrateBusinessOperations(input = {}) {
+  return runIndependentOrchestration({
+    workspaceId: input.workspaceId,
+    objective: input.objective,
+    leads: input.leads ?? [],
+    invoices: input.invoices ?? [],
+    payments: input.payments ?? [],
+    contracts: input.contracts ?? [],
+    commitments: input.commitments ?? [],
+    now: input.now ?? new Date()
   });
 }
