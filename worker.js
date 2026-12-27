@@ -5,7 +5,8 @@ import { requirementsCsv, proposalHtml } from "./core/export.js";
 import { sendProposalEmail, validateEmail, proposalContentHash } from "./core/delivery.js";
 import { assessReceivables } from "./core/operations.js";
 import { optimiseReceivablesQueue } from "./core/receivables-optimiser.js";
-import { reviewResponsibilities, reviewReceivablesWithVishn, respondInWorkspace, orchestrateBusinessOperations } from "./core/intelligence.js";
+import { reviewResponsibilities, reviewReceivablesWithVishn, respondInWorkspace } from "./core/intelligence.js";
+import { orchestrateBusinessOperations } from "./src/core/intelligence.js";
 import { handleOpsIntelRequest } from "./src/core/ops-intel/routes.js";
 import { shouldScheduleFollowup } from "./src/core/follow-up-policy.js";
 
