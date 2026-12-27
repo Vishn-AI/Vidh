@@ -1,6 +1,6 @@
-# |v⟩
+# VIDH (|v⟩)
 
-|v⟩ is Vishn's business-operations intelligence system. The current public deployment focuses on read-only operational investigations: public website and financial-record analysis, freight invoice dispute review, and a new merchant order-exception review over user-supplied order exports. It coordinates ten registered specialist roles, persists investigation state in Durable Object SQLite, verifies source references and financial totals, and produces reports and human-review drafts. It is a functioning but bounded system; it is not yet a general-purpose assistant or an autonomous operator connected to live business systems.
+VIDH (|v⟩) is Vishn's business-operations intelligence system. The current public deployment focuses on read-only operational investigations: public website and financial-record analysis, freight invoice dispute review, and a new merchant order-exception review over user-supplied order exports. It coordinates ten registered specialist roles, persists investigation state in Durable Object SQLite, verifies source references and financial totals, and produces reports and human-review drafts. It is a functioning but bounded system; it is not yet a general-purpose assistant or an autonomous operator connected to live business systems.
 
 ## Run locally
 
@@ -13,7 +13,7 @@ npm run check
 npm start
 ```
 
-Open `http://127.0.0.1:4177`. Local state remains in `.sesha-data/state.json` unless `SESHA_DATA_DIR` is set; these storage identifiers are retained for deployment compatibility and are not product-facing names.
+Open `http://127.0.0.1:4177`. Local state remains in `.vidh-data/state.json` unless `SESHA_DATA_DIR` is set; these storage identifiers are retained for deployment compatibility and are not product-facing names.
 
 ## Current deployed investigation workflow
 
@@ -115,9 +115,9 @@ The mathematical methods are bounded decision procedures, not a trained general-
 
 ## Cloudflare production runtime
 
-The production Pages project serves `public/`. Requests under `/api/*` are routed through `functions/api/[[path]].js` to the `sesha-api` Worker using the `SESHA_API` service binding. The Worker uses a SQLite-backed Durable Object per anonymous browser session; a secure, HTTP-only session cookie separates workspaces. Its Durable Object alarm invokes the bundled Vishn model-free intelligence cycle every minute and advances only registered internal client-proposal work. The public API does not expose a shared global task store.
+The production Pages project serves `public/`. Requests under `/api/*` are routed through `functions/api/[[path]].js` to the `vidh-api` Worker using the `SESHA_API` service binding. The Worker uses a SQLite-backed Durable Object per anonymous browser session; a secure, HTTP-only session cookie separates workspaces. Its Durable Object alarm invokes the bundled Vishn model-free intelligence cycle every minute and advances only registered internal client-proposal work. The public API does not expose a shared global task store.
 
-The Worker entrypoint is `worker.js`; its portable business logic and the exact Vishn decision-engine modules used by the Worker are kept under `core/` and `engine/`. The Worker is deployed as `sesha-api` with a `STATE` Durable Object binding. Email delivery is disabled until `SESHA_EMAIL_API_KEY` and `SESHA_EMAIL_FROM` are configured as Worker secrets. External communication remains approval-gated.
+The Worker entrypoint is `worker.js`; its portable business logic and the exact Vishn decision-engine modules used by the Worker are kept under `core/` and `engine/`. The Worker is deployed as `vidh-api` with a `STATE` Durable Object binding. Email delivery is disabled until `SESHA_EMAIL_API_KEY` and `SESHA_EMAIL_FROM` are configured as Worker secrets. External communication remains approval-gated.
 
 This is still bounded operational autonomy, not arbitrary business-workflow execution. The current registered specialist chain handles client-proposal intake, requirement extraction, proposal drafting and independent verification. Receivables reconciliation is deterministic and operator-initiated; it does not modify accounting ledgers or contact customers.
 
