@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Sesha should continue eligible work after the initiating request without running an idle polling loop. The Durable Object alarm is scoped to one browser-session workspace.
+VIDH should continue eligible work after the initiating request without running an idle polling loop. The Durable Object alarm is scoped to one browser-session workspace.
 
 ## Scheduling policy
 
