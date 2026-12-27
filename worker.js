@@ -252,13 +252,13 @@ export default {
     catch(error) {
       const message=String(error?.message||error);
       if(/Exceeded allowed rows read or written in Durable Objects free tier/i.test(message)) {
-        response=json({error:"Persistent workspace storage has reached the account’s daily free-tier allowance. It resets at 00:00 UTC; Sesha will resume when the allowance resets."},503);
+        response=json({error:"Persistent workspace storage has reached the account’s daily free-tier allowance. It resets at 00:00 UTC; VIDH will resume when the allowance resets."},503);
       } else {
-        response=json({error:"Sesha's persistent workspace is temporarily unavailable. No work was executed or marked complete."},503);
+        response=json({error:"VIDH's persistent workspace is temporarily unavailable. No work was executed or marked complete."},503);
       }
     }
     const headers=new Headers(response.headers);
-    if(!match) headers.append("set-cookie","sesha_session="+session+"; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=31536000");
+    if(!match) headers.append("set-cookie","sesha_session="+session+"; Path=/; HttpOnly; Secure; SameSite=None; Secure; Partitioned; Max-Age=31536000");
     return withSecurityHeaders(new Response(response.body,{status:response.status,statusText:response.statusText,headers}));
   }
 };
