@@ -24,3 +24,5 @@ jobs:
         run: npm run check
       - name: Run tests
         run: npm test
+      - name: Run reproducible research fixture
+        run: npm run research:exp-001
