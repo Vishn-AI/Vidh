@@ -106,7 +106,7 @@ export class SeshaState {
     const url=new URL(request.url),path=url.pathname,method=request.method;
     const readBody=async()=>{const raw=await request.text();if(raw.length>1024*1024)throw Object.assign(new Error("Request exceeds 1 MB."),{statusCode:413});return raw?JSON.parse(raw):{};};
     try{
-      if(method==="GET"&&path==="/api/health")return json({ok:true,service:"sesha",persistence:"durable-object-sqlite",mode:"vishn_independent_intelligence",modelFree:true,intelligenceEngine:"vishn-independent-intelligence",emailDeliveryConfigured:Boolean(this.env.SESHA_EMAIL_API_KEY&&this.env.SESHA_EMAIL_FROM)});
+      if(method==="GET"&&path==="/api/health")return json({ok:true,service:"vidh",persistence:"durable-object-sqlite",mode:"vishn_independent_intelligence",modelFree:true,intelligenceEngine:"vishn-independent-intelligence",emailDeliveryConfigured:Boolean(this.env.SESHA_EMAIL_API_KEY&&this.env.SESHA_EMAIL_FROM)});
       if(method==="GET"&&path==="/api/runtime/status"){
         const nextAlarm=await this.ctx.storage.getAlarm();
         return json({
@@ -188,7 +188,7 @@ export class SeshaState {
         const next=appendEvent({...responsibility,currentState:{...responsibility.currentState,stage:"approved_pending_delivery"}},"external_delivery_approved",{approvalId:approval.id,recipient,assetId:asset.id});
         const updated={...next,status:"blocked",approval};
         await this.store.transaction(state=>{state.approvals.unshift(approval);const i=state.responsibilities.findIndex(x=>x.id===responsibility.id);if(i<0)throw new Error("Responsibility disappeared during approval.");state.responsibilities[i]=updated;});
-        return json({responsibility:updated,approval,message:"External delivery approved. Sesha has not sent it yet."});
+        return json({responsibility:updated,approval,message:"External delivery approved. VIDH has not sent it yet."});
       }
       const deliver=path.match(/^\/api\/responsibilities\/([a-f0-9-]{36})\/deliver$/i);
       if(method==="POST"&&deliver){
@@ -233,7 +233,7 @@ export default {
   async fetch(request,env){
     const url = new URL(request.url);
     if (request.method === "GET" && url.pathname === "/api/health") {
-      return withSecurityHeaders(json({ok:true,service:"sesha",persistence:"durable-object-sqlite",mode:"event_driven_vishn_intelligence",modelFree:true,intelligenceEngine:"vishn-independent-intelligence",backgroundExecution:"event_driven",emailDeliveryConfigured:Boolean(env.SESHA_EMAIL_API_KEY&&env.SESHA_EMAIL_FROM)}));
+      return withSecurityHeaders(json({ok:true,service:"vidh",persistence:"durable-object-sqlite",mode:"event_driven_vishn_intelligence",modelFree:true,intelligenceEngine:"vishn-independent-intelligence",backgroundExecution:"event_driven",emailDeliveryConfigured:Boolean(env.SESHA_EMAIL_API_KEY&&env.SESHA_EMAIL_FROM)}));
     }
 
     // The browser workbench is same-origin. Reject cross-origin writes before they
