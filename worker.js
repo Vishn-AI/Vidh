@@ -5,7 +5,7 @@ import { requirementsCsv, proposalHtml } from "./core/export.js";
 import { sendProposalEmail, validateEmail, proposalContentHash } from "./core/delivery.js";
 import { assessReceivables } from "./core/operations.js";
 import { optimiseReceivablesQueue } from "./core/receivables-optimiser.js";
-import { reviewResponsibilities, reviewReceivablesWithVishn, respondInWorkspace } from "./core/intelligence.js";
+import { reviewResponsibilities, reviewReceivablesWithVishn, respondInWorkspace, orchestrateBusinessOperations } from "./core/intelligence.js";
 import { handleOpsIntelRequest } from "./src/core/ops-intel/routes.js";
 import { shouldScheduleFollowup } from "./src/core/follow-up-policy.js";
 
@@ -119,6 +119,11 @@ export class SeshaState {
           externalActionsRequireApproval:true,
           scheduledWork:"New responsibilities trigger an immediate review. Actionable intake and failed internal operations receive bounded daily follow-up; idle workspaces have no recurring alarm."
         });
+      }
+      if(method==="POST"&&path==="/api/intelligence/orchestrate"){
+        const input=await readBody();
+        const result=await orchestrateBusinessOperations(input);
+        return json({result,boundary:"Stateless deterministic analysis. No supplied records are persisted, no external action is executed, and every proposed action requires human review."});
       }
       if(method==="POST"&&path==="/api/intelligence/respond"){const input=await readBody();const reply=await respondInWorkspace(this.store,input.message);return json({reply});}
       if(method==="POST"&&path==="/api/intelligence/review"){const review=await reviewResponsibilities(this.store,{execute:true,workspaceId:"sesha-anonymous-workspace"});return json({review});}
