@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Sesha — an operational intelligence system for business work.">
+  <meta name="description" content="|v⟩ — an operational intelligence system for business work.">
   <meta name="theme-color" content="#f8f8f7">
-  <title>Sesha — Business operations</title>
+  <title>|v⟩ — Business operations</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-top">
-        <a class="brand" href="./" aria-label="Sesha home">sesha<span>·</span></a>
+        <a class="brand" href="./" aria-label="|v⟩ home">sesha<span>·</span></a>
         <button class="icon-button close-sidebar" id="close-sidebar" aria-label="Close sidebar">×</button>
       </div>
       <button class="new-task" id="new-task"><span class="plus">＋</span> New task <span class="shortcut">⌘ K</span></button>
@@ -37,7 +37,7 @@
     <main class="main-panel">
       <header class="chat-header">
         <button class="icon-button open-sidebar" id="open-sidebar" aria-label="Open sidebar">☰</button>
-        <div class="header-product"><span>Sesha</span><span class="header-divider">/</span><span class="header-context">Receivables operations</span><span class="chevron">⌄</span></div>
+        <div class="header-product"><span>|v⟩</span><span class="header-divider">/</span><span class="header-context">Receivables operations</span><span class="chevron">⌄</span></div>
         <div class="header-right"><span class="workspace-tag"><i></i> Private workspace</span><button class="icon-button more-button" aria-label="More options">···</button></div>
       </header>
 
@@ -45,7 +45,7 @@
         <div class="welcome" id="empty-state">
           <div class="welcome-mark">s<span>·</span></div>
           <h1>What should we<br>take care of?</h1>
-          <p>Sesha can examine receivables, reconcile payment records, identify exceptions and prepare the next operational work.</p>
+          <p>|v⟩ can examine receivables, reconcile payment records, identify exceptions and prepare the next operational work.</p>
           <div class="suggestions">
             <button class="suggestion" id="sample-run"><span class="suggestion-icon">↗</span><span><strong>Review sample receivables</strong><small>Run a complete assessment on example company records</small></span><span class="suggestion-arrow">→</span></button>
             <button class="suggestion" id="suggest-upload"><span class="suggestion-icon">＋</span><span><strong>Assess my records</strong><small>Attach invoice and payment CSV files</small></span><span class="suggestion-arrow">→</span></button>
@@ -72,7 +72,7 @@
             <div class="result-section-head"><div><div class="section-kicker">EXCEPTIONS</div><h3>Records requiring review</h3></div><span id="exception-count" class="count-label"></span></div>
             <div id="exceptions" class="exceptions"></div>
           </section>
-          <details class="audit-details"><summary>Show assessment method and control record</summary><ol id="audit-trail" class="audit-trail"></ol><div class="closing-note"><strong>Completion boundary</strong><p>Sesha has assessed records and prepared work. It has not contacted customers, changed accounting records or confirmed bank settlement. Those actions require authorised integrations and verified source-system results.</p></div></details>
+          <details class="audit-details"><summary>Show assessment method and control record</summary><ol id="audit-trail" class="audit-trail"></ol><div class="closing-note"><strong>Completion boundary</strong><p>|v⟩ has assessed records and prepared work. It has not contacted customers, changed accounting records or confirmed bank settlement. Those actions require authorised integrations and verified source-system results.</p></div></details>
         </section>
       </section>
 
@@ -87,10 +87,10 @@
         </div>
         <form class="composer" id="composer">
           <button type="button" class="composer-add" id="attach-files" aria-label="Add source records">＋</button>
-          <textarea id="prompt" rows="1" placeholder="Ask Sesha to take care of an operation…" aria-label="Message Sesha"></textarea>
-          <div class="composer-tools"><span class="composer-hint">Sesha · Receivables operations</span><button type="submit" class="send-button" id="send-button" aria-label="Send message">↑</button></div>
+          <textarea id="prompt" rows="1" placeholder="Ask |v⟩ to take care of an operation…" aria-label="Message |v⟩"></textarea>
+          <div class="composer-tools"><span class="composer-hint">|v⟩ · Receivables operations</span><button type="submit" class="send-button" id="send-button" aria-label="Send message">↑</button></div>
         </form>
-        <div class="composer-disclaimer">Sesha can make mistakes. Review operational findings before taking external action.</div>
+        <div class="composer-disclaimer">|v⟩ can make mistakes. Review operational findings before taking external action.</div>
       </div>
     </main>
   </div>
