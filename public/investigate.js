@@ -1,6 +1,6 @@
 import { answerReportQuestion } from "./report-questions.js";
 
-// Vishn Operations Investigate workbench — client UI for the stateless evidence-backed operations engine.
+// |v⟩ Investigate workbench — client UI for the stateless evidence-backed operations engine.
 // Talks only to same-origin /api/investigations/* endpoints. Never sends drafts externally.
 
 const root = document.getElementById("investigate-panel");
@@ -29,7 +29,7 @@ function shellHtml() {
         <p class="inv-sub">Reconcile invoice, payment and expense records. Trace each finding to its source rows, expose uncertainty and verify every calculation. External actions remain approval-controlled.</p>
       </div>
       <div class="inv-top-actions">
-        <a class="inv-btn" href="https://vishn.pages.dev/contact?intent=pilot" target="_blank" rel="noopener noreferrer">First-pilot route ↗</a>
+        <a class="inv-btn" href="https://vishn.pages.dev/contact?intent=pilot" target="_blank" rel="noopener noreferrer">Discuss a pilot ↗</a>
         <button class="inv-btn ghost" type="button" data-inv-action="close">Close</button>
       </div>
     </div>
@@ -116,7 +116,7 @@ function shellHtml() {
       <p>The first narrow workflow evaluates disputed and short-paid freight invoices: invoice and remittance reconciliation, deduction registers, credit-note checks, source evidence and unresolved conflicts. The public evaluation is synthetic/read-only; it is not ready for confidential production records or automated claims.</p>
       <div class="inv-top-actions">
         <a class="inv-btn light" href="/freight-dispute.html">Open freight dispute evaluation ↗</a>
-        <a class="inv-btn outline" href="https://github.com/Vishn-AI/sesha" target="_blank" rel="noopener noreferrer">Inspect source repository ↗</a>
+        <a class="inv-btn outline" href="https://github.com/Vishn-AI/Vidh" target="_blank" rel="noopener noreferrer">Inspect source repository ↗</a>
       </div>
     </section>
   `;
@@ -296,7 +296,7 @@ function renderTab(r, cur) {
           <ul class="inv-kv">${h.actions.map((a) => `<li>${esc(a.action)} ${a.finding_id ? `<code>(${esc(a.finding_id)})</code>` : ""} ${a.requires_human_approval ? "<em>· human approval required</em>" : ""}</li>`).join("")}</ul>
         </div>
       `).join("")}
-      <h4 class="inv-h4-top-lg">Draft communications (never sent by Vishn Operations)</h4>
+      <h4 class="inv-h4-top-lg">Draft communications (never sent by |v⟩)</h4>
       <p class="inv-muted">${esc(r.execution.approval_policy || "")}</p>
       ${r.execution.drafts.map((d) => renderDraft(d)).join("")}
       <h4 class="inv-h4-top-lg">Limitations of this analysis</h4>
@@ -402,7 +402,7 @@ function buildExport(format) {
     return { content: rows.map((row) => row.map(csvEscape).join(",")).join("\r\n"), mime: "text/csv", name: `${id}-tasks.csv` };
   }
   const md = [
-    `# Vishn Operations Investigation ${id}`,
+    `# |v⟩ Investigation ${id}`,
     "",
     `> ${r.data_provenance.label}`,
     `As of ${r.as_of} · Verification: ${r.verification_status} · External side effects: ${r.execution.external_side_effects}`,
