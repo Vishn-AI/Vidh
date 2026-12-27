@@ -1,8 +1,8 @@
-# Sesha Operations Intelligence — Investigations & Financial Operations
+# VIDH Operations Intelligence — Investigations & Financial Operations
 
 ## Scope
 
-Implemented under the Vishn Master Specification (Sesha §12) and the Final Execution Directive (Priority 1: Sesha demonstrable and commercially credible).
+Implemented under the Vishn Master Specification (VIDH §12) and the Final Execution Directive (Priority 1: VIDH demonstrable and commercially credible).
 
 - **Operational cycle:** `OBSERVE → UNDERSTAND → INVESTIGATE → REASON → PLAN → COORDINATE → EXECUTE → VERIFY → LEARN`.
 - **10 functional workers** (`src/core/ops-intel/workers.js`): Organizational Context, Research, Finance, Revenue, Commitments, Risk, Planning, Execution, Verification, Reporting.
@@ -59,4 +59,4 @@ Browser-verified at 1440×900, 390×844 and 375×812 (Chromium): 0 console error
 
 ## First-pilot offer
 
-Sesha's public UI and website link to the pilot intake at `https://vishn.pages.dev/contact.html?intent=pilot` and `https://github.com/Vishn-AI/VishnAI/issues/new?...` (via the contact brief builder). The pilot offer: read-only investigation on a prospect's own non-confidential invoice, payment and expense CSV exports with a walkthrough of findings and human-approved follow-up drafts. No payment barrier before value is demonstrated.
+VIDH's public UI and website link to the pilot intake at `https://vishn.pages.dev/contact.html?intent=pilot` and `https://github.com/Vishn-AI/VishnAI/issues/new?...` (via the contact brief builder). The pilot offer: read-only investigation on a prospect's own non-confidential invoice, payment and expense CSV exports with a walkthrough of findings and human-approved follow-up drafts. No payment barrier before value is demonstrated.
