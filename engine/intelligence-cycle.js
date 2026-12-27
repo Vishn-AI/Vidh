@@ -2,7 +2,7 @@ import { buildIntelligenceAssessment } from "./intelligence.js";
 import { evaluatePermission } from "./permissions.js";
 
 const text = value => typeof value === "string" ? value.trim() : "";
-const finite = value => Number.isFinite(Number(value));
+const finite = value => value !== null && value !== undefined && value !== "" && Number.isFinite(Number(value));
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 function requireId(value, label) {
