@@ -1,4 +1,4 @@
-name: Sesha checks
+name: VIDH checks
 on:
   push:
     branches: [main, "feat/**", "build/**"]
