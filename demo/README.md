@@ -1,8 +1,8 @@
-# Sesha public demonstration
+# VIDH public demonstration
 
-Public workspace: https://sesha.pages.dev
+Public workspace: https://VIDH.pages.dev
 
-This directory is a static, browser-only demonstration of Sesha's receivables operations workflow.
+This directory is a static, browser-only demonstration of VIDH's receivables operations workflow.
 
 ## Run
 
@@ -31,7 +31,7 @@ The payment CSV requires:
 
 Optional: `invoiceId`.
 
-Amounts are integer minor units (for INR, paise; for USD, cents). Dates use YYYY-MM-DD. Currency must be a three-letter ISO currency code. Use one consistent currency per invoice/payment match. CSV files are parsed in the browser and are not uploaded to Sesha.
+Amounts are integer minor units (for INR, paise; for USD, cents). Dates use YYYY-MM-DD. Currency must be a three-letter ISO currency code. Use one consistent currency per invoice/payment match. CSV files are parsed in the browser and are not uploaded to VIDH.
 
 ## What this version does
 
@@ -49,6 +49,6 @@ Amounts are integer minor units (for INR, paise; for USD, cents). Dates use YYYY
 - It does not prove settlement or predict collections.
 - It does not send customer messages or modify a ledger.
 - "Mark reviewed" is a session-only review marker, not resolution.
-- It does not store uploaded company data on a Sesha server.
+- It does not store uploaded company data on a VIDH server.
 
 This is a bounded public demonstration of receivables assessment and work preparation, not a production multi-tenant deployment. Use synthetic or authorised records only.
