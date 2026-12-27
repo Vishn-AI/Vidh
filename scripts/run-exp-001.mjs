@@ -1,6 +1,5 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 import { optimiseReceivablesQueue } from "../src/core/receivables-optimiser.js";
 
 const fixturePath = new URL("../research/exp-001-fixture.json", import.meta.url);
@@ -63,4 +62,4 @@ const report = {
   interpretation: "Objective values compare selections against the fixture's assumed recovery, confidence and urgency inputs. They are not forecasts, collections, customer outcomes or evidence of superiority on real data.",
   limitations: optimised.limitations
 };
-process.stdout.write(JSON.stringify(report, null, 2) + "\\n");
+process.stdout.write(JSON.stringify(report, null, 2) + "\n");
