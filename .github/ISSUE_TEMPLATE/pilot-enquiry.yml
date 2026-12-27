@@ -1,0 +1,71 @@
+name: VIDH pilot enquiry
+description: Discuss a bounded, read-only merchant order-exception review.
+title: "[Pilot enquiry] "
+labels: ["pilot-enquiry"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Do not include personal data, credentials, order-level customer data, confidential records, or private contact details. A responsible adult will need to handle any commercial agreement and payment arrangements.
+  - type: input
+    id: company
+    attributes:
+      label: Company name
+      placeholder: Company or store name
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Public company website
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Your role
+      options:
+        - Founder / owner
+        - E-commerce operations
+        - Fulfilment / logistics
+        - Finance
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What recurring order or fulfilment exception consumes staff time?
+      description: Describe the workflow in general terms. Do not paste real order records.
+      placeholder: "For example: orders remain unshipped after the promised dispatch date."
+    validations:
+      required: true
+  - type: dropdown
+    id: volume
+    attributes:
+      label: Approximate monthly order volume
+      options:
+        - Under 500
+        - 500–2,000
+        - 2,001–10,000
+        - 10,001–50,000
+        - Over 50,000
+        - Prefer not to say
+    validations:
+      required: true
+  - type: dropdown
+    id: review
+    attributes:
+      label: What would be useful?
+      options:
+        - A read-only review of a synthetic or anonymised export
+        - A short discussion of the current workflow
+        - A technical evaluation of the public workbench
+        - Other
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        VIDH currently reviews supplied CSV/JSON order exports. It does not connect to Shopify or another live commerce platform, contact customers/carriers, change orders, or independently verify external remediation. Do not share confidential data through this public issue.
