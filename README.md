@@ -1,6 +1,6 @@
-# Sesha
+# |v⟩
 
-Sesha is Vishn's business-operations intelligence system. The current public deployment focuses on read-only operational investigations: public website and financial-record analysis, freight invoice dispute review, and a new merchant order-exception review over user-supplied order exports. It coordinates ten registered specialist roles, persists investigation state in Durable Object SQLite, verifies source references and financial totals, and produces reports and human-review drafts. It is a functioning but bounded system; it is not yet a general-purpose assistant or an autonomous operator connected to live business systems.
+|v⟩ is Vishn's business-operations intelligence system. The current public deployment focuses on read-only operational investigations: public website and financial-record analysis, freight invoice dispute review, and a new merchant order-exception review over user-supplied order exports. It coordinates ten registered specialist roles, persists investigation state in Durable Object SQLite, verifies source references and financial totals, and produces reports and human-review drafts. It is a functioning but bounded system; it is not yet a general-purpose assistant or an autonomous operator connected to live business systems.
 
 ## Run locally
 
@@ -13,7 +13,7 @@ npm run check
 npm start
 ```
 
-Open `http://127.0.0.1:4177`. Local state is stored in `.sesha-data/state.json` unless `SESHA_DATA_DIR` is set.
+Open `http://127.0.0.1:4177`. Local state defaults to `.v-data/state.json`. Existing `SESHA_DATA_DIR` deployments remain supported for migration continuity.
 
 ## Current deployed investigation workflow
 
@@ -35,11 +35,11 @@ The current deployment is configured for read-only analysis and draft outputs. A
 - Each worker receives a deterministic idempotency key. Integrations must honor it to deduplicate retries after a process interruption.
 - External tasks require task-specific approval. Planning never grants authority to execute.
 
-The process-level scheduler now invokes the shared Vishn intelligence cycle against persisted Sesha state. Vishn selects eligible internal proposal work, calls the registered specialist and verifies the resulting postcondition. The scheduler wakes on new responsibilities and periodically while the Node process is running. External actions remain outside this autonomous cycle and require explicit approval.
+The process-level scheduler now invokes the shared Vishn intelligence cycle against persisted |v⟩ state. Vishn selects eligible internal proposal work, calls the registered specialist and verifies the resulting postcondition. The scheduler wakes on new responsibilities and periodically while the Node process is running. External actions remain outside this autonomous cycle and require explicit approval.
 
 ## Receivables operations API
 
-Sesha now includes a deterministic receivables assessment endpoint:
+|v⟩ now includes a deterministic receivables assessment endpoint:
 
 - `POST /api/operations/receivables/assess` accepts `asOf`, `invoices` and `payments`.
 - `GET /api/operations/receivables/latest` returns the latest persisted assessment.
@@ -68,17 +68,17 @@ The `/order-exceptions.html` workbench reviews merchant-supplied order JSON for 
 
 ## User dialogue
 
-`POST /api/intelligence/respond` accepts `{ "message": "..." }` and returns a response from Vishn's native dialogue kernel. The assistant identity shown in the Sesha interface is Vishn AI. Supported questions are answered from persisted responsibility records and the latest receivables assessment, including blocked work, recent activity, invoice details, overdue balances and unmatched payments. Replies include evidence references, suggested next steps and explicit limitations. Unsupported general-knowledge questions receive an honest capability-boundary response; no external model is silently substituted.
+`POST /api/intelligence/respond` accepts `{ "message": "..." }` and returns a response from Vishn's native dialogue kernel. The assistant identity shown in the |v⟩ interface is Vishn AI. Supported questions are answered from persisted responsibility records and the latest receivables assessment, including blocked work, recent activity, invoice details, overdue balances and unmatched payments. Replies include evidence references, suggested next steps and explicit limitations. Unsupported general-knowledge questions receive an honest capability-boundary response; no external model is silently substituted.
 
 ## Independent intelligence
 
-Sesha does not call chatbots, hosted language models or external inference APIs at runtime. Requirement extraction uses deterministic, source-grounded rules owned by Vishn. It preserves exact source quotations, labels the limits of rule-based extraction and exposes missing information rather than inventing it.
+|v⟩ does not call chatbots, hosted language models or external inference APIs at runtime. Requirement extraction uses deterministic, source-grounded rules owned by Vishn. It preserves exact source quotations, labels the limits of rule-based extraction and exposes missing information rather than inventing it.
 
 `src/core/intelligence.js` delegates workspace review to the shared model-free Vishn intelligence core. It converts persisted responsibilities and their latest events into evidence-backed signals. The intelligence review can prioritise work; it cannot grant permissions or execute external actions.
 
 ## Email delivery
 
-Configure `SESHA_EMAIL_API_KEY` and `SESHA_EMAIL_FROM` to enable Resend. A user must approve the exact proposal version and recipient. The content hash is checked before sending and an idempotency key is used. Provider acceptance is not proof of inbox delivery.
+Configure `V_EMAIL_API_KEY` and `V_EMAIL_FROM` to enable Resend. A user must approve the exact proposal version and recipient. The content hash is checked before sending and an idempotency key is used. Provider acceptance is not proof of inbox delivery.
 
 ## Current limits
 
@@ -95,7 +95,7 @@ Use synthetic or appropriately anonymised records in the public evaluation deplo
 
 ## Engineering standard
 
-Sesha distinguishes proposed, prepared, approved, executed, provider-accepted and independently verified states. It preserves evidence and uncertainty. It must never convert a generated claim into a verified business outcome.
+|v⟩ distinguishes proposed, prepared, approved, executed, provider-accepted and independently verified states. It preserves evidence and uncertainty. It must never convert a generated claim into a verified business outcome.
 
 
 ## First customer pilot
@@ -108,22 +108,22 @@ The receivables demonstration and constrained prioritisation workflow are docume
 
 ## Shared intelligence
 
-Sesha delegates evidence-backed operational reviews to the shared, model-free [Vishn intelligence core](https://github.com/Vishn-AI/VishnAI). The operating cycle uses Bayesian reliability estimates from verified outcomes, expected-utility ranking, constrained portfolio optimisation, explicit hypothesis updates and information-theoretic uncertainty reporting. Sesha supplies the business records and remains responsible for domain workflows.
+|v⟩ delegates evidence-backed operational reviews to the shared, model-free [Vishn intelligence core](https://github.com/Vishn-AI/VishnAI). The operating cycle uses Bayesian reliability estimates from verified outcomes, expected-utility ranking, constrained portfolio optimisation, explicit hypothesis updates and information-theoretic uncertainty reporting. |v⟩ supplies the business records and remains responsible for domain workflows.
 
-The mathematical methods are bounded decision procedures, not a trained general-purpose neural model. Sesha does not call chatbots or external language models at runtime. Its deterministic requirement extractor preserves source quotations and flags missing information; ambiguous intent remains subject to operator review.
+The mathematical methods are bounded decision procedures, not a trained general-purpose neural model. |v⟩ does not call chatbots or external language models at runtime. Its deterministic requirement extractor preserves source quotations and flags missing information; ambiguous intent remains subject to operator review.
 
 
 ## Cloudflare production runtime
 
-The production Pages project serves `public/`. Requests under `/api/*` are routed through `functions/api/[[path]].js` to the `sesha-api` Worker using the `SESHA_API` service binding. The Worker uses a SQLite-backed Durable Object per anonymous browser session; a secure, HTTP-only session cookie separates workspaces. Its Durable Object alarm invokes the bundled Vishn model-free intelligence cycle every minute and advances only registered internal client-proposal work. The public API does not expose a shared global task store.
+The production Pages project serves `public/`. Requests under `/api/*` are routed through `functions/api/[[path]].js` to the `v-api` Worker using the `V_API` service binding. The Worker uses a SQLite-backed Durable Object per anonymous browser session; a secure, HTTP-only session cookie separates workspaces. Its Durable Object alarm invokes the bundled Vishn model-free intelligence cycle every minute and advances only registered internal client-proposal work. The public API does not expose a shared global task store.
 
-The Worker entrypoint is `worker.js`; its portable business logic and the exact Vishn decision-engine modules used by the Worker are kept under `core/` and `engine/`. The Worker is deployed as `sesha-api` with a `STATE` Durable Object binding. Email delivery is disabled until `SESHA_EMAIL_API_KEY` and `SESHA_EMAIL_FROM` are configured as Worker secrets. External communication remains approval-gated.
+The Worker entrypoint is `worker.js`; its portable business logic and the exact Vishn decision-engine modules used by the Worker are kept under `core/` and `engine/`. The Worker is deployed as `v-api` with a `STATE` Durable Object binding. Email delivery is disabled until `V_EMAIL_API_KEY` and `V_EMAIL_FROM` are configured as Worker secrets. External communication remains approval-gated.
 
 This is still bounded operational autonomy, not arbitrary business-workflow execution. The current registered specialist chain handles client-proposal intake, requirement extraction, proposal drafting and independent verification. Receivables reconciliation is deterministic and operator-initiated; it does not modify accounting ledgers or contact customers.
 
 ## Operations intelligence investigations (stateless)
 
-Sesha also exposes a stateless evidence-backed investigation API and **Investigate** workbench in the sidebar (implemented in `src/core/ops-intel/`, served by `functions/api/[[path]].js` without requiring the Durable Object binding for those routes):
+|v⟩ also exposes a stateless evidence-backed investigation API and **Investigate** workbench in the sidebar (implemented in `src/core/ops-intel/`, served by `functions/api/[[path]].js` without requiring the Durable Object binding for those routes):
 
 - `GET /api/investigations/capabilities` — cycle, 10 worker contracts and permission limits.
 - `POST /api/investigations/run` — full investigation over a public website URL and/or CSV/JSON invoice, payment and expense records.
