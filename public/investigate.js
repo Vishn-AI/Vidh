@@ -24,7 +24,7 @@ function shellHtml() {
   return `
     <div class="inv-topbar">
       <div>
-        <div class="inv-kicker">VISHN OPERATIONS / OPERATIONS INTELLIGENCE</div>
+        <div class="inv-kicker">|v⟩ / OPERATIONS / OPERATIONS INTELLIGENCE</div>
         <h2>Investigate business operations</h2>
         <p class="inv-sub">Reconcile invoice, payment and expense records. Trace each finding to its source rows, expose uncertainty and verify every calculation. External actions remain approval-controlled.</p>
       </div>
