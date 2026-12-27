@@ -10,7 +10,7 @@ import { requirementsCsv, proposalHtml } from "./core/export.js";
 import { sendProposalEmail, validateEmail, proposalContentHash } from "./core/delivery.js";
 import { assessReceivables } from "./core/operations.js";
 import { optimiseReceivablesQueue } from "./core/receivables-optimiser.js";
-import { reviewResponsibilities, reviewReceivablesWithVishn, respondInWorkspace } from "./core/intelligence.js";
+import { reviewResponsibilities, reviewReceivablesWithVishn, respondInWorkspace, orchestrateBusinessOperations } from "./core/intelligence.js";
 import { startAutonomousRuntime } from "./core/scheduler.js";
 import { handleOpsIntelRequest, isOpsIntelPath } from "./core/ops-intel/routes.js";
 
@@ -54,6 +54,14 @@ const server = createServer(async (req, res) => {
     }
     if (req.method === "GET" && url.pathname === "/api/health") return json(res, 200, { ok: true, service: "sesha", persistence: "local-json", mode: "vishn_intelligence_autonomy", modelFree: true, intelligenceEngine: "vishn-independent-intelligence", emailDeliveryConfigured: Boolean(process.env.SESHA_EMAIL_API_KEY && process.env.SESHA_EMAIL_FROM) });
     if (req.method === "GET" && url.pathname === "/api/runtime/status") return json(res, 200, runtime.status());
+    if (req.method === "POST" && url.pathname === "/api/intelligence/orchestrate") {
+      const input = await body(req);
+      const result = await orchestrateBusinessOperations(input);
+      return json(res, 200, {
+        result,
+        boundary: "Stateless deterministic analysis. No supplied records are persisted, no external action is executed, and every proposed action requires human review."
+      });
+    }
     if (req.method === "POST" && url.pathname === "/api/intelligence/respond") {
       const input = await body(req);
       const reply = await respondInWorkspace(store, input.message);
