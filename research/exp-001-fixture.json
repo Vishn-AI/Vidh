@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "experiment": "VIDH-EXP-001",
+  "dataset": "synthetic-receivables-v1",
+  "asOf": "2026-12-27",
+  "currency": "INR",
+  "budgetUnits": 5,
+  "maxRisk": 0.5,
+  "assumptions": "All expected recovery, confidence, urgency, effort and risk values are synthetic inputs for a reproducibility smoke test; they are not learned estimates or observed customer outcomes.",
+  "candidates": [
+    {
+      "id": "INV-1001",
+      "outstandingMinor": 5000000,
+      "daysOverdue": 42,
+      "expectedRecoveryMinor": 4000000,
+      "effortUnits": 4,
+      "confidence": 0.8,
+      "urgency": 1.5,
+      "risk": 0.1,
+      "requiredPermissions": []
+    },
+    {
+      "id": "INV-1002",
+      "outstandingMinor": 2000000,
+      "daysOverdue": 30,
+      "expectedRecoveryMinor": 1800000,
+      "effortUnits": 2,
+      "confidence": 0.95,
+      "urgency": 1.2,
+      "risk": 0.1,
+      "requiredPermissions": []
+    },
+    {
+      "id": "INV-1003",
+      "outstandingMinor": 8000000,
+      "daysOverdue": 12,
+      "expectedRecoveryMinor": 5000000,
+      "effortUnits": 5,
+      "confidence": 0.4,
+      "urgency": 1.4,
+      "risk": 0.3,
+      "requiredPermissions": []
+    },
+    {
+      "id": "INV-1004",
+      "outstandingMinor": 3500000,
+      "daysOverdue": 8,
+      "expectedRecoveryMinor": 3000000,
+      "effortUnits": 2,
+      "confidence": 0.9,
+      "urgency": 1.1,
+      "risk": 0.2,
+      "requiredPermissions": []
+    },
+    {
+      "id": "INV-1005",
+      "outstandingMinor": 1200000,
+      "daysOverdue": 3,
+      "expectedRecoveryMinor": 1000000,
+      "effortUnits": 1,
+      "confidence": 0.8,
+      "urgency": 1.3,
+      "risk": 0.1,
+      "requiredPermissions": []
+    }
+  ]
+}
