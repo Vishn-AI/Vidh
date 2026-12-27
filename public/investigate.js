@@ -29,7 +29,7 @@ function shellHtml() {
         <p class="inv-sub">Reconcile invoice, payment and expense records. Trace each finding to its source rows, expose uncertainty and verify every calculation. External actions remain approval-controlled.</p>
       </div>
       <div class="inv-top-actions">
-        <a class="inv-btn" href="https://vishn.pages.dev/contact?intent=pilot" target="_blank" rel="noopener noreferrer">Discuss a pilot ↗</a>
+        <a class="inv-btn" href="/pilot.html" target="_blank" rel="noopener noreferrer">Discuss a pilot ↗</a>
         <button class="inv-btn ghost" type="button" data-inv-action="close">Close</button>
       </div>
     </div>
@@ -44,7 +44,6 @@ function shellHtml() {
       <h3 class="inv-mt-20">2 · Add a business question</h3>
       <p class="inv-hint">Tell the investigation what to examine. You can run a website-only review or combine it with non-confidential financial records.</p>
       <div class="inv-grid-2">
-<div class="inv-grid-2">
           <label class="inv-field">Analysis as-of date
             <input type="date" id="inv-as-of" value="${todayIso()}">
           </label>
