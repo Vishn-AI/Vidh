@@ -1,7 +1,6 @@
 name: VIDH pilot enquiry
 description: Discuss a bounded, read-only merchant order-exception review.
 title: "[Pilot enquiry] "
-labels: ["pilot-enquiry"]
 body:
   - type: markdown
     attributes:
