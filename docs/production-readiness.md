@@ -1,4 +1,4 @@
-# Sesha Stage 1–2: production and commercial readiness
+# VIDH Stage 1–2: production and commercial readiness
 
 ## Current repository baseline
 
