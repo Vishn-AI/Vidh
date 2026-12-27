@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta name="description" content="A bounded, evidence-led operational review using |v⟩.">
+  <title>Operational pilot · |v⟩</title>
+  <link rel="icon" href="/vishn-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/app.css">
+  <style>
+    .pilot-page{max-width:920px;margin:0 auto;padding:54px 32px 88px}
+    .pilot-kicker{font:11px/1.5 ui-monospace,monospace;letter-spacing:.12em;color:#73766f}
+    .pilot-page h1{max-width:760px;font-size:clamp(38px,6vw,68px);line-height:1.02;letter-spacing:-.055em;font-weight:550;margin:22px 0}
+    .pilot-page h1 em{font-family:Georgia,serif;font-weight:400}
+    .pilot-lead{max-width:700px;color:#62665f;font-size:17px;line-height:1.7}
+    .pilot-actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 44px}
+    .pilot-link{display:inline-flex;align-items:center;gap:10px;padding:13px 17px;border-radius:8px;background:#20241f;color:white;text-decoration:none;font-size:13px;font-weight:600}
+    .pilot-link.secondary{background:transparent;color:#20241f;border:1px solid #d9dbd3}
+    .pilot-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0}
+    .pilot-card{padding:20px;border:1px solid #e1e2dc;border-radius:12px;background:#fff}
+    .pilot-card h2{font-size:15px;margin:0 0 10px;font-weight:600}
+    .pilot-card p,.pilot-card li{font-size:13px;line-height:1.65;color:#62665f}
+    .pilot-card ul{padding-left:18px;margin:8px 0}
+    .pilot-section{padding:26px 0;border-top:1px solid #e1e2dc}
+    .pilot-section h2{font-size:21px;font-weight:550;margin:0 0 12px}
+    .pilot-section p{max-width:740px;color:#62665f;font-size:14px;line-height:1.7}
+    .pilot-boundary{padding:16px 18px;border:1px solid #e1e2dc;border-radius:10px;background:#fafaf7;color:#62665f;font-size:12px;line-height:1.65}
+    @media(max-width:680px){.pilot-page{padding:34px 18px 60px}.pilot-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-top"><a class="brand" href="/"><img src="/vishn-mark.svg" alt="" width="27" height="27"><span>|v⟩</span></a></div>
+      <div class="side-section"><div class="side-label">WORKSPACE</div>
+        <a class="side-link" href="/">Operations</a>
+        <a class="side-link" href="/">Investigate</a>
+        <a class="side-link" href="/freight-dispute.html">Freight disputes</a>
+        <a class="side-link" href="/order-exceptions.html">Order exceptions</a>
+        <a class="side-link selected" href="/pilot.html">Pilot</a>
+      </div>
+    </aside>
+    <main class="main-panel">
+      <header class="chat-header"><div class="header-product"><a href="/" class="header-product-name">|v⟩</a><span class="header-divider">/</span><span class="header-context">Pilot</span></div><div class="header-right"><span class="workspace-tag">Scoped evaluation</span></div></header>
+      <section class="pilot-page">
+        <div class="pilot-kicker">VISHN / OPERATIONAL EVALUATION</div>
+        <h1>Make the hidden work<br><em>visible and verifiable.</em></h1>
+        <p class="pilot-lead">A focused operational review for teams that spend time reconciling financial records, investigating exceptions, or assembling evidence across disconnected sources.</p>
+        <div class="pilot-actions">
+          <a class="pilot-link" href="https://vishn.pages.dev/contact?intent=pilot">Discuss a pilot ↗</a>
+          <a class="pilot-link secondary" href="/">Open the workbench</a>
+        </div>
+        <div class="pilot-grid">
+          <article class="pilot-card">
+            <h2>Initial workflow</h2>
+            <p>Freight invoice short-pay review: reconcile invoice, remittance, posted payment and credit-note arithmetic; organise deduction evidence; surface missing or contradictory records.</p>
+          </article>
+          <article class="pilot-card">
+            <h2>Engagement shape</h2>
+            <p>One workflow, one agreed case category, a bounded sample and a fixed-scope diagnostic. Scope, fee, schedule and acceptance criteria are agreed before work begins.</p>
+          </article>
+          <article class="pilot-card">
+            <h2>What is delivered</h2>
+            <ul><li>Reproducible case assessments</li><li>Source-linked evidence register</li><li>Missing and conflicting evidence</li><li>Unresolved decisions and export</li><li>Comparison against reviewer-labelled results</li></ul>
+          </article>
+          <article class="pilot-card">
+            <h2>How value is measured</h2>
+            <ul><li>Arithmetic agreement</li><li>Exception precision and missed cases</li><li>Evidence traceability</li><li>Reviewer time per case</li><li>Verified outcomes, kept separate from suggestions</li></ul>
+          </article>
+        </div>
+        <section class="pilot-section">
+          <h2>What this evaluation does not claim</h2>
+          <p>|v⟩ currently performs bounded, read-only analysis. It does not submit claims, send collection messages, change a ledger, prove bank settlement, or guarantee recovered cash. A generated recommendation is not a verified business outcome.</p>
+        </section>
+        <section class="pilot-section">
+          <h2>Data boundary</h2>
+          <div class="pilot-boundary"><strong>Do not upload confidential production, bank, employee, driver, shipment or customer data to this public evaluation.</strong> Use synthetic examples or information explicitly approved for public disclosure. A private authenticated customer environment, tenant isolation, secure data intake and a completed security review are not yet established.</div>
+        </section>
+        <section class="pilot-section">
+          <h2>Next step</h2>
+          <p>Discuss the manual workflow first. Agree the records, review sample, reference answers and acceptance measures before any data is shared. Commercial terms are set only after the scope is understood.</p>
+          <a class="pilot-link" href="https://vishn.pages.dev/contact?intent=pilot">Contact Vishn about a pilot ↗</a>
+        </section>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
