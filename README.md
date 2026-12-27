@@ -121,6 +121,10 @@ The Worker entrypoint is `worker.js`; its portable business logic and the exact 
 
 This is still bounded operational autonomy, not arbitrary business-workflow execution. The current registered specialist chain handles client-proposal intake, requirement extraction, proposal drafting and independent verification. Receivables reconciliation is deterministic and operator-initiated; it does not modify accounting ledgers or contact customers.
 
+## Independent business orchestration workbench
+
+Open `/orchestrate.html` in the deployed workbench to submit a synthetic or approved public-data JSON snapshot to Vishn's four-specialist coordinator. The page renders the decision brief, source-linked findings and generated work assets. It calls `POST /api/intelligence/orchestrate`; submitted records are not persisted and proposed actions are not executed. This is a public evaluation interface, not a secure customer-data environment.
+
 ## Operations intelligence investigations (stateless)
 
 |v⟩ also exposes a stateless evidence-backed investigation API and **Investigate** workbench in the sidebar (implemented in `src/core/ops-intel/`, served by `functions/api/[[path]].js` without requiring the Durable Object binding for those routes):
