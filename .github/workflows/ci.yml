@@ -1,4 +1,4 @@
-name: Sesha CI
+name: VIDH CI
 
 on:
   pull_request:
