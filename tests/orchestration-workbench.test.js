@@ -8,7 +8,7 @@ test("business orchestration workbench has valid browser JavaScript and calls th
   const match = html.match(/<script type="module">([\s\S]*?)<\/script>/);
   assert.ok(match, "module script must exist");
   assert.doesNotThrow(() => new vm.Script(match[1]), "inline browser module must parse");
-  assert.match(match[1], /fetch\("\/api\/intelligence\/orchestrate"/);
+  assert.match(match[1], /fetch\("\/api\/investigations\/run"/);
   assert.match(html, /Public evaluation boundary/);
   assert.match(html, /Do not submit confidential customer, bank, employee or personal records/);
   assert.match(html, /id="payload"/);
