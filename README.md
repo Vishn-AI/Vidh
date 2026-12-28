@@ -82,7 +82,7 @@ Configure `SESHA_EMAIL_API_KEY` and `SESHA_EMAIL_FROM` to enable Resend. A user 
 
 ## Current limits
 
-- No production tenant isolation, role-based access control or independent security review is established.
+- No verified user identity, production tenant isolation, role-based access control or independent security review is established. Treat the public deployment as a demonstration environment, not a confidential workspace.
 - No live bank, accounting, CRM or ERP connector is configured.
 - Investigations use public website GET requests and records explicitly supplied by the operator; they do not establish source-system completeness or bank settlement.
 - External writes are disabled. Execution outputs are drafts only and require human review.
@@ -91,7 +91,7 @@ Configure `SESHA_EMAIL_API_KEY` and `SESHA_EMAIL_FROM` to enable Resend. A user 
 - Registered specialist workflows do not establish general intelligence or self-directed capability growth.
 - No independently validated commercial performance benchmark is published.
 
-Use synthetic or appropriately anonymised records in the public evaluation deployment. Do not submit confidential production, bank or personal data until identity, access controls, tenant isolation, encryption, backups and security review are established.
+Use synthetic records in the public evaluation deployment. Do not submit confidential production, bank or personal data until identity, access controls, tenant isolation, encryption, backups and security review are established.
 
 ## Engineering standard
 
@@ -100,7 +100,7 @@ Use synthetic or appropriately anonymised records in the public evaluation deplo
 
 ## First customer pilot
 
-The original freight short-pay pilot scope is documented in [docs/first-pilot-offer.md](docs/first-pilot-offer.md). The concise first-customer offer, qualification questions, deliverables, acceptance measures and prospect message are in [docs/first-customer-pilot.md](docs/first-customer-pilot.md). The first engagement should evaluate one read-only workflow on synthetic or appropriately anonymised records. Do not accept confidential production data until the identity, tenant-isolation, security and data-handling gates in [docs/production-readiness.md](docs/production-readiness.md) are met.
+The original freight short-pay pilot scope is documented in [docs/first-pilot-offer.md](docs/first-pilot-offer.md). The concise first-customer offer, qualification questions, deliverables, acceptance measures and prospect message are in [docs/first-customer-pilot.md](docs/first-customer-pilot.md). The first engagement should evaluate one read-only workflow on synthetic records. Do not accept confidential production data until the identity, tenant-isolation, security and data-handling gates in [docs/production-readiness.md](docs/production-readiness.md) are met.
 
 ## Stage 1–2 receivables workbench
 
