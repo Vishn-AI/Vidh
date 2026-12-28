@@ -183,7 +183,7 @@ function openUpload(){
   setMode("upload");$("#source-dock").classList.add("open");$("#prompt").placeholder="Ask a question about your uploaded synthetic records…";
 }
 async function openWork(){
-  setMode("work");await showActivity();
+  setMode("work");await showWork();
 }
 $("#composer").addEventListener("submit",e=>{e.preventDefault();submitPrompt($("#prompt").value);});
 $("#prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#composer").requestSubmit();}});
@@ -193,8 +193,8 @@ $("#chat-link")?.addEventListener("click",newTask);
 $("#create-link")?.addEventListener("click",startCreate);
 $("#upload-link")?.addEventListener("click",openUpload);
 $("#work-link")?.addEventListener("click",()=>openWork().catch(e=>message("assistant",e.message)));
-$("#activity-link").addEventListener("click",()=>openWork().catch(e=>message("assistant",e.message)));
-$("#workspace-link").addEventListener("click",newTask);
+$("#activity-link").addEventListener("click",()=>showActivity().catch(e=>message("assistant",e.message)));
+$("#workspace-link").addEventListener("click",()=>showWork().catch(e=>message("assistant",e.message)));
 $("#refresh-link").addEventListener("click",()=>Promise.all([refreshRecent(),refreshRuntime()]));
 $("#open-sidebar").addEventListener("click",()=>$("#sidebar").classList.add("open"));$("#close-sidebar").addEventListener("click",()=>$("#sidebar").classList.remove("open"));$("#sidebar-collapse").addEventListener("click",()=>$("#sidebar").classList.toggle("collapsed"));$("#search-link").addEventListener("click",()=>{setMode("search");$("#prompt").placeholder="Search recorded work by title, status or blocker…";$("#prompt").focus();});
 document.querySelectorAll(".suggestion").forEach(b=>b.addEventListener("click",()=>submitPrompt(b.dataset.prompt)));
