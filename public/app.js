@@ -73,7 +73,7 @@ function message(role, content) {
   if(role==="user"){
     const bubble=document.createElement("div");bubble.className="user-bubble";bubble.textContent=content;node.append(bubble);
   }else{
-    const avatar=document.createElement("div");avatar.className="message-avatar vidh-avatar";avatar.setAttribute("aria-hidden","true");avatar.textContent="v";
+    const avatar=document.createElement("div");avatar.className="message-avatar vidh-avatar";avatar.setAttribute("aria-hidden","true");avatar.textContent="|v⟩";
     const body=document.createElement("div");body.className="message-body";
     const label=document.createElement("div");label.className="assistant-label";label.textContent="VIDH";body.append(label);
     renderAssistantContent(body, content);
