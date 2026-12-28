@@ -125,12 +125,12 @@ const server = createServer(async (req, res) => {
       if (!responsibility) return json(res, 404, { error: "Responsibility not found." });
       if (exportMatch[2] === "requirements.csv") {
         const csv = requirementsCsv(responsibility);
-        res.writeHead(200, { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="sesha-requirements.csv"', "cache-control": "no-store" });
+        res.writeHead(200, { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="vidh-requirements.csv"', "cache-control": "no-store" });
         return res.end(csv);
       }
       const asset = (await store.listAssets()).find(item => item.responsibilityId === responsibility.id && item.type === "proposal_draft");
       if (!asset) return json(res, 404, { error: "Proposal asset not found." });
-      res.writeHead(200, { "content-type": "text/html; charset=utf-8", "content-disposition": 'attachment; filename="sesha-proposal.html"', "cache-control": "no-store" });
+      res.writeHead(200, { "content-type": "text/html; charset=utf-8", "content-disposition": 'attachment; filename="vidh-proposal.html"', "cache-control": "no-store" });
       return res.end(proposalHtml(asset));
     }
 
@@ -195,7 +195,7 @@ const server = createServer(async (req, res) => {
         if (index < 0) throw new Error("Responsibility disappeared during approval.");
         state.responsibilities[index] = updated;
       });
-      return json(res, 200, { responsibility: updated, approval, message: "External email delivery approved. Sesha has not sent it yet." });
+      return json(res, 200, { responsibility: updated, approval, message: "External email delivery approved. VIDH has not sent it yet." });
     }
 
     const deliverMatch = url.pathname.match(/^\/api\/responsibilities\/([a-f0-9-]{36})\/deliver$/i);
@@ -253,14 +253,14 @@ server.requestTimeout = 30_000;
 server.headersTimeout = 35_000;
 server.keepAliveTimeout = 5_000;
 server.listen(port, host, () => {
-  console.log(`Sesha listening at http://${host}:${port}`);
+  console.log(`VIDH listening at http://${host}:${port}`);
 });
 
 for (const signal of ["SIGINT", "SIGTERM"]) {
   process.on(signal, () => {
     server.close(error => {
       if (error) {
-        console.error("Sesha shutdown failed:", error);
+        console.error("VIDH shutdown failed:", error);
         process.exitCode = 1;
       }
     });
