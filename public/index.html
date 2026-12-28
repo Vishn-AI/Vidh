@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#22211f">
   <meta name="description" content="VIDH reviews business records and produces source-linked operational findings and next steps.">
   <title>VIDH / Vishn</title>
-  <meta name="application-name" content="VIDH VIDH">
+  <meta name="application-name" content="VIDH">
   <link rel="icon" href="/vishn-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/app.css">
   <link rel="stylesheet" href="/investigate.css">
   <link rel="stylesheet" href="/vidh-editorial.css">
@@ -23,19 +23,25 @@
       <button class="icon-button close-sidebar" id="close-sidebar" aria-label="Close sidebar">×</button>
       <button class="icon-button sidebar-toggle" id="sidebar-collapse" aria-label="Collapse sidebar">☰</button>
     </div>
-    <button class="new-task" id="new-task"><span class="new-task-icon">＋</span><span>New task</span><kbd>Ctrl K</kbd></button>
-    <button class="side-link search-link" id="search-link"><span class="side-icon">⌕</span> Search</button>
-    <div class="side-section">
+    <button class="new-task" id="new-task"><span class="new-task-icon">＋</span><span>New chat</span><kbd>Ctrl K</kbd></button>
+    <button class="side-link search-link" id="search-link"><span class="side-icon">⌕</span> Search workspace</button>
+    <div class="side-section primary-tools">
       <div class="side-label">WORKSPACE</div>
+      <button class="side-link mode-link selected" id="chat-link" data-mode="chat"><span class="side-icon">◌</span> Chat</button>
+      <button class="side-link mode-link" id="create-link" data-mode="create"><span class="side-icon">＋</span> Create</button>
+      <button class="side-link mode-link" id="upload-link" data-mode="upload"><span class="side-icon">↥</span> Upload files</button>
+      <button class="side-link mode-link" id="work-link" data-mode="work"><span class="side-icon">▤</span> Work</button>
+    </div>
+    <div class="side-section">
+      <div class="side-label">BUSINESS OPERATIONS</div>
       <button class="side-link" id="investigate-link"><span class="side-icon">⌕</span> Investigate</button>
-      <a class="side-link" href="/orchestrate.html"><span class="side-icon">◎</span> Business orchestration</a>
+      <a class="side-link" href="/orchestrate.html"><span class="side-icon">◎</span> Operations review</a>
       <a class="side-link" href="/freight-dispute.html"><span class="side-icon">≋</span> Freight disputes</a>
       <a class="side-link" href="/order-exceptions.html"><span class="side-icon">▧</span> Order exceptions</a>
-      <a class="side-link" href="/pilot.html"><span class="side-icon">↗</span> Pilot</a>
-      <button class="side-link selected" id="workspace-link"><span class="side-icon">▤</span> Operations</button>
+      <button class="side-link" id="workspace-link"><span class="side-icon">▧</span> Overview</button>
       <button class="side-link" id="activity-link"><span class="side-icon">◷</span> Activity</button>
-      <button class="side-link" id="refresh-link"><span class="side-icon">↻</span> Refresh state</button>
     </div>
+    <button class="side-link refresh-link" id="refresh-link"><span class="side-icon">↻</span> Refresh state</button>
     <div class="side-section recent-section">
       <div class="side-label">RECENT</div>
       <div id="recent-list"><p class="sidebar-empty">Your tasks will appear here.</p></div>
@@ -53,24 +59,24 @@
   <main class="main-panel">
     <header class="chat-header">
       <button class="icon-button open-sidebar" id="open-sidebar" aria-label="Open sidebar">☰</button>
-      <div class="header-product"><span class="header-product-name vidh-wordmark">vidh</span><span class="header-divider">/</span><span class="header-context">Operations</span><span class="chevron">⌄</span></div>
+      <div class="header-product"><span class="header-product-name vidh-wordmark">vidh</span><span class="header-divider">/</span><span class="header-context" id="header-context">Chat</span><span class="chevron">⌄</span></div>
       <div class="header-right"><span class="workspace-tag"><i></i><span id="header-state">Connecting</span></span></div>
     </header>
 
     <section class="conversation" id="conversation">
       <div class="welcome sesha-welcome" id="welcome">
-        <div class="welcome-eyebrow">VIDH / FINANCIAL OPERATIONS</div>
-        <h1>Understand the work.<br><em>Make the next step clear.</em></h1>
-        <p>VIDH examines supplied operational and financial records, identifies exceptions and prepares source-linked findings for review. It distinguishes what the records show from what remains uncertain. External actions remain disabled in this public evaluation.</p>
+        <div class="welcome-eyebrow">VIDH / BUSINESS OPERATIONS</div>
+        <h1>What would you like to <em>work through?</em></h1>
+        <p>Bring a business question, a set of records or an operational exception. VIDH examines the available evidence, identifies what remains uncertain and prepares a reviewable next step.</p>
         <div class="welcome-actions">
-          <button class="investigate-launch-card" type="button" id="open-investigate-card"><span class="suggestion-icon">⌕</span><span class="suggestion-copy"><strong>Run a financial investigation</strong><small>Reconcile invoices, payments and expense records.</small></span><span class="suggestion-arrow">↗</span></button>
-          <a class="investigate-launch-card" href="/orchestrate.html"><span class="suggestion-icon">◎</span><span class="suggestion-copy"><strong>Coordinate business operations</strong><small>Run four specialist reviews and inspect source-linked findings.</small></span><span class="suggestion-arrow">↗</span></a>
-          <a class="investigate-launch-card" href="/freight-dispute.html"><span class="suggestion-icon">≋</span><span class="suggestion-copy"><strong>Review a freight short-pay</strong><small>Reconcile a disputed invoice, remittance, ledger and evidence.</small></span><span class="suggestion-arrow">↗</span></a>
+          <button class="investigate-launch-card" type="button" id="open-investigate-card"><span class="suggestion-icon">⌕</span><span class="suggestion-copy"><strong>Investigate financial records</strong><small>Reconcile invoices, payments and expense records.</small></span><span class="suggestion-arrow">↗</span></button>
+          <a class="investigate-launch-card" href="/orchestrate.html"><span class="suggestion-icon">◎</span><span class="suggestion-copy"><strong>Review business operations</strong><small>Inspect priorities, exceptions and outstanding work.</small></span><span class="suggestion-arrow">↗</span></a>
+          <a class="investigate-launch-card" href="/freight-dispute.html"><span class="suggestion-icon">≋</span><span class="suggestion-copy"><strong>Review a freight discrepancy</strong><small>Reconcile a disputed invoice, remittance, ledger and evidence.</small></span><span class="suggestion-arrow">↗</span></a>
           <a class="investigate-launch-card" href="/order-exceptions.html"><span class="suggestion-icon">▧</span><span class="suggestion-copy"><strong>Review merchant order exceptions</strong><small>Find overdue fulfilment, stalled tracking and delivery exceptions.</small></span><span class="suggestion-arrow">↗</span></a>
 
-        <a class="investigate-launch-card" href="/pilot.html"><span class="suggestion-icon">↗</span><span class="suggestion-copy"><strong>Discuss a scoped pilot</strong><small>Review one operational workflow and agree measurable acceptance criteria.</small></span><span class="suggestion-arrow">↗</span></a>
+        <a class="investigate-launch-card" href="/pilot.html"><span class="suggestion-icon">↗</span><span class="suggestion-copy"><strong>Explore an evaluation</strong><small>Review one operational workflow and agree measurable acceptance criteria.</small></span><span class="suggestion-arrow">↗</span></a>
         </div>
-        <div class="welcome-note"><span class="note-dot"></span> Public evaluation deployment. Use synthetic or appropriately anonymised records only. Do not submit confidential customer, bank or personal data.</div>
+        <div class="welcome-note"><span class="note-dot"></span> Public evaluation. Use synthetic data only. Do not upload customer, employee, bank or other confidential information.</div>
       </div>
 
       <div id="messages" class="chat-messages" aria-live="polite"></div>
@@ -90,19 +96,19 @@
 
     <div class="composer-wrap">
       <div class="source-dock" id="source-dock">
-        <div class="source-heading"><span>ADD OPERATIONAL RECORDS</span><button type="button" class="icon-button" id="close-sources" aria-label="Close source panel">×</button></div>
-        <label class="source-file"><span class="file-symbol">↥</span><span><strong>Invoices CSV</strong><small id="invoice-name">Choose invoice records</small></span><input id="invoice-file" type="file" accept=".csv,text/csv"></label>
-        <label class="source-file"><span class="file-symbol">↥</span><span><strong>Payments CSV</strong><small id="payment-name">Choose payment records</small></span><input id="payment-file" type="file" accept=".csv,text/csv"></label>
+        <div class="source-heading"><span>UPLOAD / FINANCIAL RECORDS</span><button type="button" class="icon-button" id="close-sources" aria-label="Close source panel">×</button></div>
+        <label class="source-file"><span class="file-symbol">↥</span><span><strong>Invoices CSV</strong><small id="invoice-name">Select a synthetic invoice CSV</small></span><input id="invoice-file" type="file" accept=".csv,text/csv"></label>
+        <label class="source-file"><span class="file-symbol">↥</span><span><strong>Payments CSV</strong><small id="payment-name">Select a synthetic payment CSV</small></span><input id="payment-file" type="file" accept=".csv,text/csv"></label>
         <label class="assessment-date">Assessment date <input id="as-of" type="date"></label>
-        <div class="source-bottom"><span id="source-status">CSV files are parsed in this browser.</span><button id="run-assessment" type="button" disabled>Assess records →</button></div>
+        <div class="source-bottom"><span id="source-status">CSV records are sent to the evaluation service for assessment. Synthetic data only.</span><button id="run-assessment" type="button" disabled>Assess records</button></div>
         <div class="template-links"><a href="/templates/invoices.csv" download>Invoice template</a><a href="/templates/payments.csv" download>Payment template</a></div>
       </div>
       <form class="composer" id="composer">
         <button type="button" class="composer-add" id="attach-button" aria-label="Attach source information" title="Attach source records">＋</button>
-        <textarea id="prompt" rows="1" placeholder="Ask about recorded operations…" aria-label="Message VIDH"></textarea>
-        <div class="composer-bottom"><span class="composer-hint">VIDH · Evidence-backed workspace queries</span><div class="composer-actions"><span class="composer-mode">Business operations <span>⌄</span></span><button class="send-button" id="send-button" type="submit" aria-label="Send message">↑</button></div></div>
+        <textarea id="prompt" rows="1" placeholder="Ask about a business operation, or describe a proposal to draft…" aria-label="Message VIDH"></textarea>
+        <div class="composer-bottom"><span class="composer-hint">Evidence-led business operations</span><div class="composer-actions"><span class="composer-mode">Vishn operational engine</span><button class="send-button" id="send-button" type="submit" aria-label="Send message">↑</button></div></div>
       </form>
-      <div class="composer-disclaimer">VIDH can make mistakes. Review the evidence before acting on a finding.</div>
+      <div class="composer-disclaimer">VIDH can make mistakes. Verify source records and review every proposed action. Public evaluation: synthetic data only.</div>
     </div>
   </main>
 </div>
