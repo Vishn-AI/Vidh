@@ -11,6 +11,8 @@ export async function onRequest({ request, env }) {
     const body = await response.json();
     const headers = new Headers(response.headers);
     headers.set("content-type", "application/json; charset=utf-8");
+    headers.delete("content-length");
+    headers.delete("content-encoding");
     headers.set("cache-control", "no-store");
     return new Response(JSON.stringify({ ...body, service: "vidh" }), { status: response.status, headers });
   }
