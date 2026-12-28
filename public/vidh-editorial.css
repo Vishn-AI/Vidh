@@ -82,3 +82,6 @@ a:hover{color:#a56f52}
 :focus-visible{outline:2px solid #a56f52!important;outline-offset:3px}
 @media(max-width:760px){.app-shell{grid-template-columns:minmax(0,1fr)!important}.sidebar{background:#f5f3ee!important}.main-panel,.conversation{background:#faf9f6!important}.chat-header{background:#faf9f6!important}.conversation{padding:24px 20px!important}.welcome{margin:48px auto 28px!important}.composer-wrap{width:calc(100% - 28px)!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.vidh-avatar{font:500 17px/1 'Inter',sans-serif!important;letter-spacing:-.08em!important;color:#8f674e!important;background:#f0eae1!important}
+.header-product-name.vidh-wordmark{font:550 15px/1 'Inter',sans-serif!important;letter-spacing:-.075em!important;text-transform:lowercase!important}
