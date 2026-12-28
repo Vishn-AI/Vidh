@@ -116,13 +116,13 @@ function renderTask(item,assets=[]){
 }
 async function openTask(id){selectedId=id;const d=await api("/api/responsibilities/"+encodeURIComponent(id));renderTask(d.responsibility,d.assets||[]);await refreshRecent();$("#conversation").scrollTop=$("#conversation").scrollHeight;}
 async function showActivity(){
-  $("#welcome").classList.add("hidden");$("#task-panel").classList.add("hidden");$("#activity-panel").classList.remove("hidden");
+  setMode("work");$("#welcome").classList.add("hidden");$("#task-panel").classList.add("hidden");$("#activity-panel").classList.remove("hidden");
   $("#activity-panel").querySelector("h2").textContent="Recent activity";
   const d=await api("/api/activity");
   $("#activity-list").innerHTML=(d.activity||[]).length?d.activity.slice(0,60).map(e=>'<div class="activity-row"><strong>'+esc(e.type.replaceAll("_"," "))+'</strong><small>'+esc(e.responsibilityTitle||"Workspace")+' · '+esc(when(e.at))+'</small><p>'+esc(JSON.stringify(e.details||{}))+'</p></div>').join(""):'<p class="empty-note">No operational events have been recorded.</p>';
 }
 async function showWork(){
-  $("#welcome").classList.add("hidden");$("#task-panel").classList.add("hidden");$("#activity-panel").classList.remove("hidden");
+  setMode("work");$("#welcome").classList.add("hidden");$("#task-panel").classList.add("hidden");$("#activity-panel").classList.remove("hidden");
   $("#activity-panel").querySelector("h2").textContent="Work";
   const d=await api("/api/responsibilities"),items=d.responsibilities||[];
   const counts=Object.fromEntries(["active","blocked","awaiting_approval","completed","failed"].map(s=>[s,items.filter(x=>x.status===s).length]));
