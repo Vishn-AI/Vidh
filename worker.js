@@ -231,7 +231,7 @@ function isSameOriginRequest(request, env) {
       return false;
     }
   }
-  return request.headers.get("sec-fetch-site") !== "cross-site";
+  return origin ? true : request.headers.get("sec-fetch-site") !== "cross-site";
 }
 
 export default {
@@ -251,8 +251,18 @@ export default {
     if (url.pathname.startsWith("/api/paid-reviews")) {
       const paidId = env.STATE.idFromName("vidh-paid-reviews-global");
       const paidStub = env.STATE.get(paidId);
-      try { return withSecurityHeaders(await paidStub.fetch(request)); }
-      catch { return withSecurityHeaders(json({ error: "Paid review service is temporarily unavailable." }, 503)); }
+      try {
+        const response = await paidStub.fetch(request);
+        const headers = new Headers(response.headers);
+        const origin = request.headers.get("origin");
+        if (origin && env.VIDH_PUBLIC_URL && new URL(origin).origin === new URL(env.VIDH_PUBLIC_URL).origin) {
+          headers.set("access-control-allow-origin", new URL(env.VIDH_PUBLIC_URL).origin);
+          headers.set("access-control-allow-methods", "GET, POST, OPTIONS");
+          headers.set("access-control-allow-headers", "content-type, authorization");
+          headers.set("vary", "Origin");
+        }
+        return withSecurityHeaders(new Response(response.body, { status: response.status, statusText: response.statusText, headers }));
+      } catch { return withSecurityHeaders(json({ error: "Paid review service is temporarily unavailable." }, 503)); }
     }
 
     const cookies=request.headers.get("cookie")||"";
