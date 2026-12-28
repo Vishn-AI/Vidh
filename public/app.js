@@ -11,12 +11,56 @@ async function api(path, options = {}) {
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const when = value => value ? new Date(value).toLocaleString([], {dateStyle:"medium",timeStyle:"short"}) : "—";
 function message(role, content) {
-  const node=document.createElement("div"); node.className="chat-message "+role;
-  node.innerHTML=role==="user"?'<div class="user-bubble">'+esc(content)+'</div>':'<div class="message-avatar vidh-avatar" aria-hidden="true">v</div><div class="message-body"><div class="assistant-label">VIDH</div><p>'+esc(content)+'</p></div>';
-  $("#messages").append(node); $("#welcome").classList.add("hidden"); $("#conversation").scrollTop=$("#conversation").scrollHeight;
+  const node=document.createElement("article"); node.className="chat-message "+role;
+  if(role==="user"){
+    const bubble=document.createElement("div");bubble.className="user-bubble";bubble.textContent=content;node.append(bubble);
+  }else{
+    const avatar=document.createElement("div");avatar.className="message-avatar vidh-avatar";avatar.setAttribute("aria-hidden","true");avatar.textContent="v";
+    const body=document.createElement("div");body.className="message-body";
+    const label=document.createElement("div");label.className="assistant-label";label.textContent="VIDH";body.append(label);
+    for(const paragraph of String(content).split(/\n\s*\n/).filter(Boolean)){const p=document.createElement("p");p.textContent=paragraph;body.append(p);}
+    node.append(avatar,body);
+  }
+  $("#messages").append(node);$("#welcome").classList.add("hidden");$("#conversation").scrollTop=$("#conversation").scrollHeight;return node;
 }
-function showVishnReply(reply){const parts=[reply.answer];if(reply.suggested_next_step)parts.push("Next step: "+reply.suggested_next_step);if(reply.evidence?.length)parts.push("Evidence: "+reply.evidence.map(item=>item.ref).join(", "));if(reply.limitations?.length)parts.push("Limits: "+reply.limitations.join("; "));message("assistant",parts.join("\n\n"));}
-function setBusy(value){busy=value;$("#send-button").disabled=value;$("#send-button").textContent=value?"…":"↑";}
+function showVishnReply(reply){
+  const node=message("assistant",reply.answer||"No answer was returned.");
+  const body=node.querySelector(".message-body");
+  const meta=document.createElement("div");meta.className="reply-meta";
+  const engine=document.createElement("span");engine.textContent="Native workspace reasoning";
+  const confidence=document.createElement("span");confidence.textContent="Confidence: "+(reply.confidence||"not stated");
+  meta.append(engine,confidence);body.append(meta);
+  if(reply.evidence?.length){
+    const section=document.createElement("section");section.className="reply-detail";
+    const heading=document.createElement("strong");heading.textContent="Evidence";section.append(heading);
+    const list=document.createElement("ul");
+    for(const item of reply.evidence){const li=document.createElement("li");li.textContent=(item.ref||"Source record")+(item.source?" · "+item.source:"");list.append(li);}
+    section.append(list);body.append(section);
+  }
+  if(reply.suggested_next_step){
+    const next=document.createElement("section");next.className="reply-next";
+    const label=document.createElement("span");label.textContent="SUGGESTED NEXT STEP";
+    const text=document.createElement("p");text.textContent=reply.suggested_next_step;
+    next.append(label,text);body.append(next);
+  }
+  if(reply.limitations?.length){
+    const section=document.createElement("section");section.className="reply-detail reply-limits";
+    const heading=document.createElement("strong");heading.textContent="Limitations";section.append(heading);
+    const list=document.createElement("ul");
+    for(const item of reply.limitations){const li=document.createElement("li");li.textContent=item;list.append(li);}
+    section.append(list);body.append(section);
+  }
+  $("#conversation").scrollTop=$("#conversation").scrollHeight;
+}
+function setBusy(value){
+  busy=value;$("#send-button").disabled=value;$("#send-button").textContent=value?"…":"↑";
+  $("#prompt").disabled=value;
+  document.body.classList.toggle("is-working",value);
+  let status=$("#request-status");
+  if(value&&!status){status=document.createElement("div");status.id="request-status";status.className="request-status";status.setAttribute("role","status");status.textContent="Reviewing the available workspace records";$("#messages").append(status);}
+  if(!value&&status)status.remove();
+  if(value)$("#conversation").scrollTop=$("#conversation").scrollHeight;
+}
 function statusLabel(status){return String(status||"active").replaceAll("_"," ");}
 async function refreshRuntime(){
   try {
@@ -73,7 +117,20 @@ function renderTask(item,assets=[]){
 async function openTask(id){selectedId=id;const d=await api("/api/responsibilities/"+encodeURIComponent(id));renderTask(d.responsibility,d.assets||[]);await refreshRecent();$("#conversation").scrollTop=$("#conversation").scrollHeight;}
 async function showActivity(){
   $("#welcome").classList.add("hidden");$("#task-panel").classList.add("hidden");$("#activity-panel").classList.remove("hidden");
-  const d=await api("/api/activity");$("#activity-list").innerHTML=(d.activity||[]).length?d.activity.slice(0,60).map(e=>'<div class="activity-row"><strong>'+esc(e.type.replaceAll("_"," "))+'</strong><small>'+esc(e.responsibilityTitle||"Workspace")+' · '+esc(when(e.at))+'</small><p>'+esc(JSON.stringify(e.details||{}))+'</p></div>').join(""):'<p class="empty-note">No operational events have been recorded.</p>';
+  $("#activity-panel").querySelector("h2").textContent="Recent activity";
+  const d=await api("/api/activity");
+  $("#activity-list").innerHTML=(d.activity||[]).length?d.activity.slice(0,60).map(e=>'<div class="activity-row"><strong>'+esc(e.type.replaceAll("_"," "))+'</strong><small>'+esc(e.responsibilityTitle||"Workspace")+' · '+esc(when(e.at))+'</small><p>'+esc(JSON.stringify(e.details||{}))+'</p></div>').join(""):'<p class="empty-note">No operational events have been recorded.</p>';
+}
+async function showWork(){
+  $("#welcome").classList.add("hidden");$("#task-panel").classList.add("hidden");$("#activity-panel").classList.remove("hidden");
+  $("#activity-panel").querySelector("h2").textContent="Work";
+  const d=await api("/api/responsibilities"),items=d.responsibilities||[];
+  const counts=Object.fromEntries(["active","blocked","awaiting_approval","completed","failed"].map(s=>[s,items.filter(x=>x.status===s).length]));
+  const summary='<div class="work-summary">'+["active","blocked","awaiting_approval","completed"].map(s=>'<div><strong>'+counts[s]+'</strong><span>'+s.replaceAll("_"," ")+'</span></div>').join("")+'</div>';
+  const cards=items.length?items.slice(0,40).map(item=>'<button class="work-item" type="button" data-work-id="'+esc(item.id)+'"><span class="work-item-main"><strong>'+esc(item.title)+'</strong><small>'+esc(item.objective||item.currentState?.stage||"Operational responsibility")+'</small></span><span class="work-item-status '+esc(item.status)+'">'+esc(statusLabel(item.status))+'</span><span class="work-item-date">'+esc(when(item.updatedAt||item.createdAt))+'</span></button>').join(""):'<div class="work-empty"><strong>No work has been recorded.</strong><p>Create a proposal or start a supported operational review. Work created here will appear in this list.</p><button type="button" id="work-create">Create a proposal</button></div>';
+  $("#activity-list").innerHTML=summary+'<div class="work-list">'+cards+'</div>';
+  document.querySelectorAll("[data-work-id]").forEach(node=>node.addEventListener("click",()=>openTask(node.dataset.workId)));
+  $("#work-create")?.addEventListener("click",startCreate);
 }
 async function reviewWorkspace(){
   const [s,i]=await Promise.all([api("/api/reports/summary"),api("/api/intelligence/review",{method:"POST",body:"{}"})]),c=s.counts;
@@ -104,11 +161,11 @@ function watchTask(id){if(refreshHandle)clearInterval(refreshHandle);let n=0;ref
 function setMode(mode){
   activeMode=mode;
   document.querySelectorAll("[data-mode]").forEach(node=>node.classList.toggle("selected",node.dataset.mode===mode));
-  const labels={chat:"Chat",create:"Create",upload:"Upload files",work:"Work"};
+  const labels={chat:"Chat",create:"Create",upload:"Upload files",work:"Work",search:"Search"};
   const context=$("#header-context");if(context)context.textContent=labels[mode]||"Chat";
 }
 function newTask(){
-  selectedId=null;$("#task-panel").classList.add("hidden");$("#activity-panel").classList.add("hidden");$("#investigate-panel").classList.add("hidden");$("#messages").innerHTML="";$("#welcome").classList.remove("hidden");$("#source-dock").classList.remove("open");setMode("chat");$("#prompt").placeholder="Ask about a business operation, or describe a proposal to draft…";$("#prompt").focus();refreshRecent().catch(()=>{});
+  selectedId=null;if(refreshHandle){clearInterval(refreshHandle);refreshHandle=null;}$("#task-panel").classList.add("hidden");$("#activity-panel").classList.add("hidden");$("#investigate-panel").classList.add("hidden");$("#messages").innerHTML="";$("#welcome").classList.remove("hidden");$("#source-dock").classList.remove("open");setMode("chat");$("#prompt").placeholder="Ask about a business operation, or describe a proposal to draft…";$("#prompt").value="";refreshRecent().catch(()=>{});$("#prompt").focus();
 }
 function startCreate(){
   newTask();setMode("create");
@@ -133,9 +190,9 @@ $("#work-link")?.addEventListener("click",()=>openWork().catch(e=>message("assis
 $("#activity-link").addEventListener("click",()=>openWork().catch(e=>message("assistant",e.message)));
 $("#workspace-link").addEventListener("click",newTask);
 $("#refresh-link").addEventListener("click",()=>Promise.all([refreshRecent(),refreshRuntime()]));
-$("#open-sidebar").addEventListener("click",()=>$("#sidebar").classList.add("open"));$("#close-sidebar").addEventListener("click",()=>$("#sidebar").classList.remove("open"));$("#sidebar-collapse").addEventListener("click",()=>$("#sidebar").classList.toggle("collapsed"));$("#search-link").addEventListener("click",()=>$("#prompt").focus());
+$("#open-sidebar").addEventListener("click",()=>$("#sidebar").classList.add("open"));$("#close-sidebar").addEventListener("click",()=>$("#sidebar").classList.remove("open"));$("#sidebar-collapse").addEventListener("click",()=>$("#sidebar").classList.toggle("collapsed"));$("#search-link").addEventListener("click",()=>{setMode("search");$("#prompt").placeholder="Search recorded work by title, status or blocker…";$("#prompt").focus();});
 document.querySelectorAll(".suggestion").forEach(b=>b.addEventListener("click",()=>submitPrompt(b.dataset.prompt)));
-$("#attach-button").addEventListener("click",()=>$("#source-dock").classList.toggle("open"));
+$("#attach-button").addEventListener("click",()=>{setMode("upload");$("#source-dock").classList.toggle("open");});
 $("#close-sources")?.addEventListener("click",()=>$("#source-dock").classList.remove("open"));
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();newTask();}});
 refreshRecent().catch(e=>message("assistant",e.message));refreshRuntime();
