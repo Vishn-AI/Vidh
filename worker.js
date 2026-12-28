@@ -9,6 +9,7 @@ import { reviewResponsibilities, reviewReceivablesWithVishn, respondInWorkspace 
 import { orchestrateBusinessOperations } from "./src/core/intelligence.js";
 import { handleOpsIntelRequest } from "./src/core/ops-intel/routes.js";
 import { shouldScheduleFollowup } from "./src/core/follow-up-policy.js";
+import { handlePaidReviewRequest } from "./src/core/paid-review.js";
 
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store"}});
 const isTerminal=status=>["completed","failed","cancelled"].includes(status);
@@ -101,6 +102,8 @@ export class SeshaState {
   }
   async fetch(request){
     await this.ready;
+    const paidReview = await handlePaidReviewRequest(request, { store: this.store, env: this.env });
+    if (paidReview) return paidReview;
     const opsLocal = await handleOpsIntelRequest(request, { store: this.store });
     if (opsLocal) return opsLocal;
     const url=new URL(request.url),path=url.pathname,method=request.method;
@@ -241,6 +244,13 @@ export default {
     // non-browser clients, which must still possess the session cookie to resume state.
     if (!["GET", "HEAD", "OPTIONS"].includes(request.method.toUpperCase()) && !isSameOriginRequest(request)) {
       return withSecurityHeaders(json({ error: "Cross-origin requests are not permitted." }, 403));
+    }
+
+    if (url.pathname.startsWith("/api/paid-reviews")) {
+      const paidId = env.STATE.idFromName("vidh-paid-reviews-global");
+      const paidStub = env.STATE.get(paidId);
+      try { return withSecurityHeaders(await paidStub.fetch(request)); }
+      catch { return withSecurityHeaders(json({ error: "Paid review service is temporarily unavailable." }, 503)); }
     }
 
     const cookies=request.headers.get("cookie")||"";
