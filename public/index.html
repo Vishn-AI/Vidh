@@ -50,7 +50,7 @@
       <div class="runtime-card"><span class="runtime-dot" id="runtime-dot"></span><div><strong id="runtime-label">Checking runtime</strong><small id="runtime-detail">Connecting to VIDH</small></div></div>
       <div class="sidebar-account">
         <div class="account-avatar">V</div>
-        <div class="account-copy"><strong>VIDH workspace</strong><small>Public evaluation · read-only</small></div>
+        <div class="account-copy"><strong>VIDH workspace</strong><small>Public evaluation · session workspace</small></div>
         <span class="account-menu">···</span>
       </div>
     </div>
@@ -101,7 +101,7 @@
         <label class="source-file"><span class="file-symbol">↥</span><span><strong>Invoices CSV</strong><small id="invoice-name">Select a synthetic invoice CSV</small></span><input id="invoice-file" type="file" accept=".csv,text/csv"></label>
         <label class="source-file"><span class="file-symbol">↥</span><span><strong>Payments CSV</strong><small id="payment-name">Select a synthetic payment CSV</small></span><input id="payment-file" type="file" accept=".csv,text/csv"></label>
         <label class="assessment-date">Assessment date <input id="as-of" type="date"></label>
-        <div class="source-bottom"><span id="source-status">CSV records are sent to the evaluation service for assessment. Synthetic data only.</span><button id="run-assessment" type="button" disabled>Assess records</button></div>
+        <div class="source-bottom"><span id="source-status">CSV records are sent to the evaluation service and the resulting assessment is saved in this session. Synthetic data only.</span><button id="run-assessment" type="button" disabled>Assess records</button></div>
         <div class="template-links"><a href="/templates/invoices.csv" download>Invoice template</a><a href="/templates/payments.csv" download>Payment template</a></div>
       </div>
       <form class="composer" id="composer">
