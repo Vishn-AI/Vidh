@@ -195,6 +195,7 @@ export class SeshaState {
       }
       const deliver=path.match(/^\/api\/responsibilities\/([a-f0-9-]{36})\/deliver$/i);
       if(method==="POST"&&deliver){
+        if(this.env.VIDH_ENABLE_EXTERNAL_DELIVERY!=="true")return json({error:"External delivery is disabled in the public evaluation. Export the draft and review it separately."},403);
         const responsibility=await this.store.getResponsibility(deliver[1]);if(!responsibility)return json({error:"Responsibility not found."},404);
         const approval=responsibility.approval;if(!approval||approval.decision!=="approved_for_external_delivery")return json({error:"Explicit external-delivery approval is required."},409);
         if(responsibility.delivery?.providerMessageId)return json({responsibility,delivery:responsibility.delivery,message:"Provider acceptance was already recorded; no second send was attempted."});
