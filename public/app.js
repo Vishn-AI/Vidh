@@ -160,7 +160,7 @@ async function submitPrompt(raw){
       return;
     }
     const d=await api("/api/responsibilities",{method:"POST",body:JSON.stringify({title:"Client proposal · "+prompt.slice(0,54),clientName:"",clientRequest:prompt,businessProfile:{}})});
-    selectedId=d.responsibility.id;message("assistant","Responsibility recorded. The autonomous runtime is analysing the request, preparing a working proposal and checking it against the available evidence.");await refreshRecent();await openTask(selectedId);watchTask(selectedId);
+    selectedId=d.responsibility.id;setMode("chat");message("assistant","Responsibility recorded. The autonomous runtime is analysing the request, preparing a working proposal and checking it against the available evidence.");await refreshRecent();await openTask(selectedId);watchTask(selectedId);
   }catch(error){message("assistant",error.message);}finally{setBusy(false);}
 }
 function watchTask(id){if(refreshHandle)clearInterval(refreshHandle);let n=0;refreshHandle=setInterval(async()=>{n++;try{await openTask(id);}catch{}if(n>=7){clearInterval(refreshHandle);refreshHandle=null;}},2000);}
