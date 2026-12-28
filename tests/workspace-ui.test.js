@@ -32,5 +32,7 @@ test("upload workflow is explicit about its supported financial CSV inputs", () 
   assert.ok(html.includes('id="invoice-file"'));
   assert.ok(html.includes('id="payment-file"'));
   assert.ok(html.includes("Synthetic data only"));
+  assert.ok(html.includes("data-prompt=\"What can you do?\""));
+  assert.ok(html.includes("data-prompt=\"Which invoices are overdue?\""));
   assert.ok(html.includes("not approved for confidential company records"));
 });
