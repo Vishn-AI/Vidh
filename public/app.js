@@ -1,7 +1,7 @@
 import "./receivables-workspace.js";
 
 const $ = selector => document.querySelector(selector);
-let selectedId = null, busy = false, refreshHandle = null;
+let selectedId = null, busy = false, refreshHandle = null, activeMode = "chat";
 async function api(path, options = {}) {
   const response = await fetch(path, { ...options, headers: { "content-type": "application/json", ...(options.headers || {}) } });
   const data = await response.json().catch(() => ({}));
@@ -101,13 +101,41 @@ async function submitPrompt(raw){
   }catch(error){message("assistant",error.message);}finally{setBusy(false);}
 }
 function watchTask(id){if(refreshHandle)clearInterval(refreshHandle);let n=0;refreshHandle=setInterval(async()=>{n++;try{await openTask(id);}catch{}if(n>=7){clearInterval(refreshHandle);refreshHandle=null;}},2000);}
-function newTask(){selectedId=null;$("#task-panel").classList.add("hidden");$("#activity-panel").classList.add("hidden");$("#messages").innerHTML="";$("#welcome").classList.remove("hidden");$("#prompt").focus();refreshRecent().catch(()=>{});}
+function setMode(mode){
+  activeMode=mode;
+  document.querySelectorAll("[data-mode]").forEach(node=>node.classList.toggle("selected",node.dataset.mode===mode));
+  const labels={chat:"Chat",create:"Create",upload:"Upload files",work:"Work"};
+  const context=$("#header-context");if(context)context.textContent=labels[mode]||"Chat";
+}
+function newTask(){
+  selectedId=null;$("#task-panel").classList.add("hidden");$("#activity-panel").classList.add("hidden");$("#investigate-panel").classList.add("hidden");$("#messages").innerHTML="";$("#welcome").classList.remove("hidden");$("#source-dock").classList.remove("open");setMode("chat");$("#prompt").placeholder="Ask about a business operation, or describe a proposal to draft…";$("#prompt").focus();refreshRecent().catch(()=>{});
+}
+function startCreate(){
+  newTask();setMode("create");
+  $("#prompt").placeholder="Describe the client request and the proposal you need…";
+  $("#prompt").value="Prepare a draft business proposal for the following request: ";
+  $("#prompt").focus();$("#prompt").setSelectionRange($("#prompt").value.length,$("#prompt").value.length);
+}
+function openUpload(){
+  setMode("upload");$("#source-dock").classList.add("open");$("#prompt").placeholder="Ask a question about your uploaded synthetic records…";
+}
+async function openWork(){
+  setMode("work");await showActivity();
+}
 $("#composer").addEventListener("submit",e=>{e.preventDefault();submitPrompt($("#prompt").value);});
 $("#prompt").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#composer").requestSubmit();}});
 $("#prompt").addEventListener("input",()=>{$("#prompt").style.height="auto";$("#prompt").style.height=Math.min($("#prompt").scrollHeight,140)+"px";});
-$("#new-task").addEventListener("click",newTask);$("#activity-link").addEventListener("click",()=>showActivity().catch(e=>message("assistant",e.message)));$("#workspace-link").addEventListener("click",newTask);$("#refresh-link").addEventListener("click",()=>Promise.all([refreshRecent(),refreshRuntime()]));
+$("#new-task").addEventListener("click",newTask);
+$("#chat-link")?.addEventListener("click",newTask);
+$("#create-link")?.addEventListener("click",startCreate);
+$("#upload-link")?.addEventListener("click",openUpload);
+$("#work-link")?.addEventListener("click",()=>openWork().catch(e=>message("assistant",e.message)));
+$("#activity-link").addEventListener("click",()=>openWork().catch(e=>message("assistant",e.message)));
+$("#workspace-link").addEventListener("click",newTask);
+$("#refresh-link").addEventListener("click",()=>Promise.all([refreshRecent(),refreshRuntime()]));
 $("#open-sidebar").addEventListener("click",()=>$("#sidebar").classList.add("open"));$("#close-sidebar").addEventListener("click",()=>$("#sidebar").classList.remove("open"));$("#sidebar-collapse").addEventListener("click",()=>$("#sidebar").classList.toggle("collapsed"));$("#search-link").addEventListener("click",()=>$("#prompt").focus());
 document.querySelectorAll(".suggestion").forEach(b=>b.addEventListener("click",()=>submitPrompt(b.dataset.prompt)));
 $("#attach-button").addEventListener("click",()=>$("#source-dock").classList.toggle("open"));
+$("#close-sources")?.addEventListener("click",()=>$("#source-dock").classList.remove("open"));
 document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();newTask();}});
 refreshRecent().catch(e=>message("assistant",e.message));refreshRuntime();
