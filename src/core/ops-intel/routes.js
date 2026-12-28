@@ -1,5 +1,5 @@
 /**
- * Web Request -> Response router for Sesha operations intelligence endpoints.
+ * Web Request -> Response router for VIDH operations intelligence endpoints.
  * Durable deployments pass a session-scoped store; local development passes JsonStore.
  */
 
@@ -282,7 +282,7 @@ export async function handleOpsIntelRequest(request, deps = {}) {
         throw new OpsIntelError("INVALID_REPORT_EXPORT", "Provide a report object returned by /api/investigations/run.", 400);
       }
       const format = String(body.format || "json");
-      const id = String(report.report_id || "sesha-report").replace(/[^A-Za-z0-9_-]/g, "") || "sesha-report";
+      const id = String(report.report_id || "vidh-report").replace(/[^A-Za-z0-9_-]/g, "") || "vidh-report";
       if (format === "json") return textDownload(JSON.stringify(report, null, 2), "application/json; charset=utf-8", `${id}.json`);
       if (format === "markdown") return textDownload(reportToMarkdown(report), "text/markdown; charset=utf-8", `${id}.md`);
       if (format === "findings_csv") return textDownload(findingsToCsv(report), "text/csv; charset=utf-8", `${id}-findings.csv`);
