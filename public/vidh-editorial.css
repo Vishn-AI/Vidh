@@ -85,3 +85,5 @@ a:hover{color:#a56f52}
 
 .vidh-avatar{font:500 17px/1 'Inter',sans-serif!important;letter-spacing:-.08em!important;color:#8f674e!important;background:#f0eae1!important}
 .header-product-name.vidh-wordmark{font:550 15px/1 'Inter',sans-serif!important;letter-spacing:-.075em!important;text-transform:lowercase!important}
+
+/* Production redeploy after SESHA_API service binding configuration. */
