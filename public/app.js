@@ -34,7 +34,7 @@ function showVishnReply(reply){
     const section=document.createElement("section");section.className="reply-detail";
     const heading=document.createElement("strong");heading.textContent="Evidence";section.append(heading);
     const list=document.createElement("ul");
-    for(const item of reply.evidence){const li=document.createElement("li");li.textContent=(item.ref||"Source record")+(item.source?" · "+item.source:"");list.append(li);}
+    for(const item of reply.evidence){const li=document.createElement("li");li.textContent=(item.ref||"Source record")+(item.source?" · "+String(item.source).replace(/^sesha_/i,"vidh_").replaceAll("_"," "):"");list.append(li);}
     section.append(list);body.append(section);
   }
   if(reply.suggested_next_step){
