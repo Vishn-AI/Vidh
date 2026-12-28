@@ -29,6 +29,7 @@ export async function handlePaidReviewRequest(request, { store, env }) {
   const url = new URL(request.url), path = url.pathname, method = request.method.toUpperCase();
   if (!path.startsWith("/api/paid-reviews")) return null;
   try {
+    if (method === "OPTIONS") return new Response(null, { status: 204, headers: { "access-control-allow-origin": env.VIDH_PUBLIC_URL || "null", "access-control-allow-methods": "GET, POST, OPTIONS", "access-control-allow-headers": "content-type, authorization", "cache-control": "no-store" } });
     if (method === "POST" && path === "/api/paid-reviews/inquiry") {
       const input = await body(request, 20_000);
       const name = String(input.name || "").trim().slice(0, 120);
