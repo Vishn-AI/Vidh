@@ -225,7 +225,7 @@ function watchTask(id){if(refreshHandle)clearInterval(refreshHandle);let n=0;ref
 function setMode(mode){
   activeMode=mode;
   document.querySelectorAll("[data-mode]").forEach(node=>node.classList.toggle("selected",node.dataset.mode===mode));
-  const labels={chat:"Chat",create:"Create",upload:"Upload files",work:"Work",search:"Search"};
+  const labels={chat:"Chat",create:"Create",upload:"Upload records",work:"Work",search:"Search"};
   const context=$("#header-context");if(context)context.textContent=labels[mode]||"Chat";
 }
 function newTask(){
