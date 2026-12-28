@@ -23,7 +23,7 @@ test("VIDH exposes working chat, create, upload, work and search modes", () => {
 
 test("assistant responses expose evidence, uncertainty and next steps", () => {
   const app = readFileSync(join(root, "public/app.js"), "utf8");
-  assert.ok(app.includes("function showVishnReply(reply)"));
+  assert.ok(app.includes("function showVishnReply(reply)"));\n  assert.ok(app.includes("function appendInlineMarkdown(parent, raw)"));\n  assert.ok(app.includes("function renderAssistantContent(parent, raw)"));\n  assert.ok(app.includes("document.createTextNode"));\n  assert.ok(!app.includes("body.innerHTML = reply.answer"));
   assert.ok(app.includes('heading.textContent="Evidence"'));
   assert.ok(app.includes('heading.textContent="Limitations"'));
   assert.ok(app.includes('label.textContent="SUGGESTED NEXT STEP"'));
