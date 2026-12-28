@@ -15,6 +15,8 @@ test("VIDH exposes working chat, create, upload, work and search modes", () => {
   assert.ok(app.includes('activeMode==="search"'));
   assert.ok(app.includes("async function showWork()"));
   assert.ok(html.includes('class="vidh-mark"'));
+  assert.ok(html.includes("Upload records"));
+  assert.ok(html.includes("RECENT WORK"));
   assert.ok(html.includes("|v⟩"));
   assert.ok(html.includes('class="vidh-wordmark">VIDH</span>'));
   assert.ok(app.includes('api("/api/responsibilities")'));
