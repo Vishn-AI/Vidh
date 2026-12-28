@@ -1,0 +1,36 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const root = new URL("..", import.meta.url).pathname;
+
+test("VIDH exposes working chat, create, upload, work and search modes", () => {
+  const app = readFileSync(join(root, "public/app.js"), "utf8");
+  const html = readFileSync(join(root, "public/index.html"), "utf8");
+  for (const mode of ["chat", "create", "upload", "work"]) {
+    assert.ok(html.includes('data-mode="' + mode + '"'));
+  }
+  assert.ok(app.includes('activeMode==="create"'));
+  assert.ok(app.includes('activeMode==="search"'));
+  assert.ok(app.includes("async function showWork()"));
+  assert.ok(app.includes('api("/api/responsibilities")'));
+  assert.ok(app.includes('api("/api/activity")'));
+});
+
+test("assistant responses expose evidence, uncertainty and next steps", () => {
+  const app = readFileSync(join(root, "public/app.js"), "utf8");
+  assert.ok(app.includes("function showVishnReply(reply)"));
+  assert.ok(app.includes('heading.textContent="Evidence"'));
+  assert.ok(app.includes('heading.textContent="Limitations"'));
+  assert.ok(app.includes('label.textContent="SUGGESTED NEXT STEP"'));
+  assert.ok(app.includes("Confidence: "));
+});
+
+test("upload workflow is explicit about its supported financial CSV inputs", () => {
+  const html = readFileSync(join(root, "public/index.html"), "utf8");
+  assert.ok(html.includes('id="invoice-file"'));
+  assert.ok(html.includes('id="payment-file"'));
+  assert.ok(html.includes("Synthetic data only"));
+  assert.ok(html.includes("not approved for confidential company records"));
+});
