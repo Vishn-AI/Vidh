@@ -27,6 +27,13 @@ test("assistant responses expose evidence, uncertainty and next steps", () => {
   assert.ok(app.includes("Confidence: "));
 });
 
+test("public API identifies the product as VIDH rather than its legacy service name", () => {
+  const proxy = readFileSync(join(root, "functions/api/[[path]].js"), "utf8");
+  assert.ok(proxy.includes('service: "vidh"'));
+  assert.ok(proxy.includes("VIDH backend service binding is not configured."));
+  assert.ok(!proxy.includes("Sesha"));
+});
+
 test("upload workflow is explicit about its supported financial CSV inputs", () => {
   const html = readFileSync(join(root, "public/index.html"), "utf8");
   assert.ok(html.includes('id="invoice-file"'));
