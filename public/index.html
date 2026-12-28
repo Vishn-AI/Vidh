@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#22211f">
   <meta name="description" content="VIDH reviews business records and produces source-linked operational findings and next steps.">
-  <title>VIDH |v⟩ — by Vishn</title>
+  <title>VIDH / Vishn</title>
   <meta name="application-name" content="VIDH |v⟩">
   <link rel="icon" href="/vishn-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,13 +13,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700;750&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/app.css">
   <link rel="stylesheet" href="/investigate.css">
-  <link rel="stylesheet" href="/dark-theme.css">
+  <link rel="stylesheet" href="/vidh-editorial.css">
 </head>
 <body>
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-top">
-      <a class="brand" href="/" aria-label="VIDH home"><img src="/vishn-mark.svg" alt="" width="27" height="27"><span>VIDH <span class="brand-mark">|v⟩</span></span></a>
+      <a class="brand" href="/" aria-label="VIDH home"><img src="/vishn-mark.svg" alt="" width="27" height="27"><span class="vidh-wordmark">vidh</span></a>
       <button class="icon-button close-sidebar" id="close-sidebar" aria-label="Close sidebar">×</button>
       <button class="icon-button sidebar-toggle" id="sidebar-collapse" aria-label="Collapse sidebar">☰</button>
     </div>
@@ -53,15 +53,15 @@
   <main class="main-panel">
     <header class="chat-header">
       <button class="icon-button open-sidebar" id="open-sidebar" aria-label="Open sidebar">☰</button>
-      <div class="header-product"><span class="header-product-name">VIDH <span class="brand-mark">|v⟩</span></span><span class="header-divider">/</span><span class="header-context">Operations</span><span class="chevron">⌄</span></div>
+      <div class="header-product"><span class="header-product-name vidh-wordmark">vidh</span><span class="header-divider">/</span><span class="header-context">Operations</span><span class="chevron">⌄</span></div>
       <div class="header-right"><span class="workspace-tag"><i></i><span id="header-state">Connecting</span></span></div>
     </header>
 
     <section class="conversation" id="conversation">
       <div class="welcome sesha-welcome" id="welcome">
         <div class="welcome-eyebrow">|v⟩ / FINANCIAL OPERATIONS</div>
-        <h1>Know what is owed.<br><em>Know what needs review.</em></h1>
-        <p>|v⟩ examines invoice and payment records, calculates receivables ageing, identifies unmatched-payment candidates and flags records that deserve verification. Every finding is tied to its source. Calculations are independently checked. External actions remain disabled; no ledger is changed.</p>
+        <h1>Understand the work.<br><em>Make the next step clear.</em></h1>
+        <p>VIDH examines supplied operational and financial records, identifies exceptions and prepares source-linked findings for review. It distinguishes what the records show from what remains uncertain. External actions remain disabled in this public evaluation.</p>
         <div class="welcome-actions">
           <button class="investigate-launch-card" type="button" id="open-investigate-card"><span class="suggestion-icon">⌕</span><span class="suggestion-copy"><strong>Run a financial investigation</strong><small>Reconcile invoices, payments and expense records.</small></span><span class="suggestion-arrow">↗</span></button>
           <a class="investigate-launch-card" href="/orchestrate.html"><span class="suggestion-icon">◎</span><span class="suggestion-copy"><strong>Coordinate business operations</strong><small>Run four specialist reviews and inspect source-linked findings.</small></span><span class="suggestion-arrow">↗</span></a>
@@ -99,10 +99,10 @@
       </div>
       <form class="composer" id="composer">
         <button type="button" class="composer-add" id="attach-button" aria-label="Attach source information" title="Attach source records">＋</button>
-        <textarea id="prompt" rows="1" placeholder="Ask about recorded operations…" aria-label="Message |v⟩"></textarea>
-        <div class="composer-bottom"><span class="composer-hint">|v⟩ · Evidence-backed workspace queries</span><div class="composer-actions"><span class="composer-mode">Business operations <span>⌄</span></span><button class="send-button" id="send-button" type="submit" aria-label="Send message">↑</button></div></div>
+        <textarea id="prompt" rows="1" placeholder="Ask about recorded operations…" aria-label="Message VIDH"></textarea>
+        <div class="composer-bottom"><span class="composer-hint">VIDH · Evidence-backed workspace queries</span><div class="composer-actions"><span class="composer-mode">Business operations <span>⌄</span></span><button class="send-button" id="send-button" type="submit" aria-label="Send message">↑</button></div></div>
       </form>
-      <div class="composer-disclaimer">|v⟩ can make mistakes. Review evidence before approving consequential actions.</div>
+      <div class="composer-disclaimer">|v⟩ can make mistakes. Review the evidence before acting on a finding.</div>
     </div>
   </main>
 </div>
