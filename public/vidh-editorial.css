@@ -248,3 +248,63 @@ body{background:var(--page)!important;color:var(--ink)!important}
 .quick-prompts .suggestion{padding:8px 11px;border:1px solid #e5dfd5;border-radius:999px;background:rgba(255,255,255,.65);color:#70675b;font:10px/1.3 var(--sans);cursor:pointer;transition:background .16s,border-color .16s,color .16s}
 .quick-prompts .suggestion:hover{background:#fff;border-color:#c8b9a7;color:#3c332a}
 @media(max-width:680px){.quick-prompts{gap:6px}.quick-prompts .suggestion{font-size:9px;padding:8px 10px}}
+
+/* Conversational workspace refinement: restrained hierarchy, clear work states. */
+:root{--page:#faf9f6;--sidebar:#f3f1eb;--ink:#292720;--muted:#777166;--line:#e7e2d9;--accent:#a36e50;--surface:#fff;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app-shell{grid-template-columns:248px minmax(0,1fr)!important;background:var(--page)!important}
+.sidebar{background:#f5f3ee!important;border-right:1px solid #e8e3da!important;padding:18px 13px 13px!important}
+.brand{gap:8px!important;font:550 16px/1 var(--sans)!important;letter-spacing:-.045em!important}
+.brand .vidh-mark,.header-product-mark{font:500 16px/1 var(--sans)!important;letter-spacing:-.12em!important;color:#967052!important}
+.brand .vidh-wordmark,.header-product-name.vidh-wordmark{font:600 14px/1 var(--sans)!important;letter-spacing:.055em!important;text-transform:uppercase!important;color:#302c25!important}
+.sidebar-top{margin-bottom:22px!important}
+.new-task{height:41px!important;border-radius:9px!important;background:#fff!important;border-color:#e2ddd4!important}
+.side-section{margin-top:23px!important}
+.side-label{font-size:9px!important;letter-spacing:.13em!important;color:#938a7e!important}
+.side-link,.recent-link{height:36px!important;border-radius:8px!important;font-size:12px!important}
+.side-link.selected,.recent-link.selected{background:#e9e5dc!important;color:#292720!important}
+.main-panel,.conversation{background:#faf9f6!important}
+.chat-header{height:57px!important;flex-basis:57px!important;padding:0 32px!important;background:rgba(250,249,246,.96)!important;border-bottom:1px solid #ebe6dd!important}
+.header-product{gap:9px!important}
+.header-product-mark{font-size:15px!important}
+.header-product-name.vidh-wordmark{font-size:12px!important;letter-spacing:.08em!important}
+.header-context{font-size:12px!important;color:#766f64!important}
+.workspace-tag{font-size:10px!important;color:#837b70!important}
+.workspace-safety{background:#f1eee7!important;border-bottom:1px solid #e6e0d5!important;color:#71685d!important;font-size:10px!important}
+.workspace-safety strong{color:#51483d!important}
+.workspace-safety a{color:#7e5c43!important}
+.conversation{max-width:1000px!important;padding:34px 48px 26px!important}
+.welcome{max-width:690px!important;margin:clamp(68px,13vh,138px) auto 40px!important}
+.welcome-eyebrow{font-size:9px!important;letter-spacing:.14em!important;color:#9a7b60!important}
+.welcome h1{font:500 clamp(37px,4.2vw,49px)/1.13 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;letter-spacing:-.058em!important;color:#292720!important}
+.welcome h1 em{font-family:"Source Serif 4",Georgia,serif!important;font-weight:400!important;color:#81786d!important}
+.welcome>p{max-width:590px!important;font:14px/1.75 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;color:#716b61!important}
+.welcome-actions{gap:9px!important;margin-top:29px!important}
+.investigate-launch-card{min-height:76px!important;border-radius:10px!important;border-color:#e7e2d9!important;background:#fff!important;box-shadow:none!important}
+.investigate-launch-card:hover{border-color:#cfc3b5!important;background:#fffefa!important;transform:translateY(-1px)!important}
+.suggestion-icon{background:#f3efe8!important;color:#936c50!important}
+.suggestion-copy strong{font-size:11px!important;font-weight:600!important;color:#302c25!important}
+.suggestion-copy small{font-size:10px!important;line-height:1.5!important;color:#827a70!important}
+.welcome-note{font-size:10px!important;line-height:1.6!important;color:#898174!important}
+.chat-messages{max-width:740px!important}
+.chat-message{gap:14px!important;margin-bottom:27px!important}
+.assistant-label{font-size:9px!important;letter-spacing:.08em!important;color:#92745a!important}
+.message-body{font:14px/1.75 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;color:#39352e!important}
+.user-bubble{background:#efede7!important;border:1px solid #e6e1d8!important;border-radius:17px 17px 5px 17px!important;color:#353129!important}
+.composer-wrap{width:min(780px,calc(100% - 52px))!important;padding:12px 0 13px!important;background:linear-gradient(180deg,rgba(250,249,246,0),#faf9f6 25%)!important}
+.composer{border:1px solid #ded8ce!important;border-radius:18px!important;background:#fff!important;box-shadow:0 5px 22px rgba(42,35,25,.045)!important;padding:14px 15px 10px!important}
+.composer:focus-within{border-color:#bfae9b!important;box-shadow:0 7px 26px rgba(42,35,25,.07)!important}
+.composer textarea{font:14px/1.6 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;color:#302c25!important}
+.composer textarea::placeholder{color:#a19a8e!important}
+.composer-add{border:1px solid #e8e2d8!important;background:#faf8f4!important;border-radius:50%!important}
+.send-button{background:#292720!important;border-radius:50%!important}
+.send-button:hover{background:#8f6249!important}
+.composer-hint,.composer-mode,.composer-disclaimer{font-size:9px!important;color:#90887c!important}
+.source-dock{border:1px solid #e5dfd5!important;border-radius:13px!important;background:#fff!important;box-shadow:0 16px 42px rgba(35,30,22,.12)!important}
+.task-heading h2,.activity-panel h2{font:500 30px/1.15 "Source Serif 4",Georgia,serif!important;letter-spacing:-.035em!important}
+.task-section{border:1px solid #e8e3da!important;border-radius:11px!important;background:#fff!important}
+.work-summary>div{border:1px solid #e8e3da!important;border-radius:9px!important;background:#fff!important}
+.work-item{border-bottom:1px solid #ebe6dd!important;background:transparent!important}
+.work-item:hover{background:#f3f0e9!important}
+@media(max-width:900px){.app-shell{grid-template-columns:220px minmax(0,1fr)!important}.conversation{padding:28px 28px 20px!important}}
+@media(max-width:680px){.app-shell{grid-template-columns:minmax(0,1fr)!important}.conversation{padding:22px 17px 18px!important}.welcome{margin:48px auto 28px!important}.welcome h1{font-size:37px!important}.welcome-actions{grid-template-columns:1fr!important}.composer-wrap{width:calc(100% - 26px)!important}.chat-header{padding:0 16px!important}.workspace-safety{align-items:flex-start!important;justify-content:flex-start!important;padding:9px 13px!important;font-size:9px!important}.workspace-safety a{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){.investigate-launch-card,.composer,.composer *{transition:none!important;animation:none!important}}
