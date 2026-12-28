@@ -9,6 +9,64 @@ async function api(path, options = {}) {
   return data;
 }
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function appendInlineMarkdown(parent, raw) {
+  const text = String(raw ?? "");
+  const tick = String.fromCharCode(96);
+  const pattern = /(\*\*[^*]+\*\*|\*[^*]+\*|\x60[^\x60]+\x60)/g;
+  let cursor = 0, match;
+  while ((match = pattern.exec(text))) {
+    if (match.index > cursor) parent.append(document.createTextNode(text.slice(cursor, match.index)));
+    const token = match[0];
+    const kind = token.startsWith("**") ? "strong" : token.startsWith(tick) ? "code" : "em";
+    const node = document.createElement(kind);
+    node.textContent = kind === "strong" ? token.slice(2, -2) : token.slice(1, -1);
+    parent.append(node);
+    cursor = pattern.lastIndex;
+  }
+  if (cursor < text.length) parent.append(document.createTextNode(text.slice(cursor)));
+}
+function renderAssistantContent(parent, raw) {
+  const lines = String(raw ?? "").replace(/\r/g, "").split("\n");
+  const fence = String.fromCharCode(96).repeat(3);
+  let paragraph = [], list = null, listType = null, code = null;
+  const flushParagraph = () => {
+    if (!paragraph.length) return;
+    const p = document.createElement("p");
+    appendInlineMarkdown(p, paragraph.join(" "));
+    parent.append(p); paragraph = [];
+  };
+  const flushList = () => { list = null; listType = null; };
+  for (const line of lines) {
+    if (line.trim().startsWith(fence)) {
+      flushParagraph(); flushList();
+      if (code) { parent.append(code); code = null; }
+      else { code = document.createElement("pre"); code.append(document.createElement("code")); }
+      continue;
+    }
+    if (code) {
+      const target = code.querySelector("code");
+      target.textContent += (target.textContent ? "\n" : "") + line;
+      continue;
+    }
+    if (!line.trim()) { flushParagraph(); flushList(); continue; }
+    const heading = line.match(/^(#{1,3})\s+(.+)$/);
+    if (heading) {
+      flushParagraph(); flushList();
+      const node = document.createElement("h" + Math.min(3, heading[1].length));
+      appendInlineMarkdown(node, heading[2]); parent.append(node); continue;
+    }
+    const item = line.match(/^\s*(?:[-*]|\d+\.)\s+(.+)$/);
+    if (item) {
+      flushParagraph();
+      const type = /^\s*\d+\./.test(line) ? "ol" : "ul";
+      if (!list || listType !== type) { flushList(); list = document.createElement(type); listType = type; parent.append(list); }
+      const li = document.createElement("li"); appendInlineMarkdown(li, item[1]); list.append(li); continue;
+    }
+    flushList(); paragraph.push(line.trim());
+  }
+  flushParagraph(); flushList();
+  if (code) parent.append(code);
+}
 const when = value => value ? new Date(value).toLocaleString([], {dateStyle:"medium",timeStyle:"short"}) : "—";
 function message(role, content) {
   const node=document.createElement("article"); node.className="chat-message "+role;
@@ -18,7 +76,7 @@ function message(role, content) {
     const avatar=document.createElement("div");avatar.className="message-avatar vidh-avatar";avatar.setAttribute("aria-hidden","true");avatar.textContent="v";
     const body=document.createElement("div");body.className="message-body";
     const label=document.createElement("div");label.className="assistant-label";label.textContent="VIDH";body.append(label);
-    for(const paragraph of String(content).split(/\n\s*\n/).filter(Boolean)){const p=document.createElement("p");p.textContent=paragraph;body.append(p);}
+    renderAssistantContent(body, content);
     node.append(avatar,body);
   }
   $("#messages").append(node);$("#welcome").classList.add("hidden");$("#conversation").scrollTop=$("#conversation").scrollHeight;return node;
