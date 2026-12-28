@@ -220,11 +220,13 @@ function withSecurityHeaders(response) {
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
-function isSameOriginRequest(request) {
+function isSameOriginRequest(request, env) {
   const origin = request.headers.get("origin");
   if (origin) {
     try {
-      if (new URL(origin).origin !== new URL(request.url).origin) return false;
+      const requestOrigin = new URL(request.url).origin;
+      const allowedOrigin = env?.VIDH_PUBLIC_URL ? new URL(env.VIDH_PUBLIC_URL).origin : null;
+      if (new URL(origin).origin !== requestOrigin && new URL(origin).origin !== allowedOrigin) return false;
     } catch {
       return false;
     }
@@ -242,7 +244,7 @@ export default {
     // The browser workbench is same-origin. Reject cross-origin writes before they
     // reach a session Durable Object; requests without Origin remain available to
     // non-browser clients, which must still possess the session cookie to resume state.
-    if (!["GET", "HEAD", "OPTIONS"].includes(request.method.toUpperCase()) && !isSameOriginRequest(request)) {
+    if (!["GET", "HEAD", "OPTIONS"].includes(request.method.toUpperCase()) && !isSameOriginRequest(request, env)) {
       return withSecurityHeaders(json({ error: "Cross-origin requests are not permitted." }, 403));
     }
 
