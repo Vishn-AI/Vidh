@@ -140,6 +140,12 @@ async function reviewWorkspace(){
 async function submitPrompt(raw){
   const prompt=raw.trim();if(!prompt||busy)return;message("user",prompt);$("#prompt").value="";$("#prompt").style.height="auto";setBusy(true);
   try{
+    if(activeMode==="search"){
+      const d=await api("/api/responsibilities"),q=prompt.toLowerCase();
+      const matches=(d.responsibilities||[]).filter(item=>[item.title,item.status,item.objective,item.currentState?.blocker].join(" ").toLowerCase().includes(q));
+      const answer=matches.length?matches.slice(0,12).map(item=>item.title+" · "+statusLabel(item.status)+(item.currentState?.blocker?" · "+item.currentState.blocker:"")).join("\n\n"):"No recorded work matched that search.";
+      message("assistant",answer);return;
+    }
     if(/\b(receivable|invoice|payment reconciliation|unmatched payment|overdue balance|outstanding balance|accounts receivable)\b/i.test(prompt)){
       const d=await api("/api/intelligence/respond",{method:"POST",body:JSON.stringify({message:prompt})});
       showVishnReply(d.reply);
@@ -147,7 +153,7 @@ async function submitPrompt(raw){
       return;
     }
     if(/\b(review (?:the )?(?:workspace|operations|responsibilities)|run (?:an )?operational review|identify .*blocked)\b/i.test(prompt)){await reviewWorkspace();return;}
-    const asksForProposal=/\b(prepare|create|draft|build|make|generate|write|produce|i need|we need|please)\b/i.test(prompt) && /\b(proposal|quote|estimate|client request|website|redesign|scope of work)\b/i.test(prompt);
+    const asksForProposal=activeMode==="create" || (/\b(prepare|create|draft|build|make|generate|write|produce|i need|we need|please)\b/i.test(prompt) && /\b(proposal|quote|estimate|client request|website|redesign|scope of work)\b/i.test(prompt));
     if(!asksForProposal){
       const d=await api("/api/intelligence/respond",{method:"POST",body:JSON.stringify({message:prompt})});
       showVishnReply(d.reply);
