@@ -243,3 +243,8 @@ body{background:var(--page)!important;color:var(--ink)!important}
  .composer-wrap{width:calc(100% - 24px)!important}
  .chat-message.user .user-bubble{max-width:90%!important}
 }
+
+.quick-prompts{display:flex;flex-wrap:wrap;gap:8px;margin:19px 0 0}
+.quick-prompts .suggestion{padding:8px 11px;border:1px solid #e5dfd5;border-radius:999px;background:rgba(255,255,255,.65);color:#70675b;font:10px/1.3 var(--sans);cursor:pointer;transition:background .16s,border-color .16s,color .16s}
+.quick-prompts .suggestion:hover{background:#fff;border-color:#c8b9a7;color:#3c332a}
+@media(max-width:680px){.quick-prompts{gap:6px}.quick-prompts .suggestion{font-size:9px;padding:8px 10px}}
