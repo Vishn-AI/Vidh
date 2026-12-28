@@ -1,5 +1,5 @@
 /**
- * Sesha operational intelligence orchestrator.
+ * VIDH operational intelligence orchestrator.
  * Cycle: OBSERVE -> UNDERSTAND -> INVESTIGATE -> REASON -> PLAN -> COORDINATE -> EXECUTE -> VERIFY -> LEARN
  * Pure Web-compatible JS: runs in Cloudflare Pages Functions and Node without node:* imports.
  */
@@ -9,7 +9,7 @@ import { sha256Hex } from "./hash.js";
 import { fetchPublicPage, validatePublicUrl } from "./web-fetch.js";
 import { WORKER_CONTRACTS, runWorker } from "./workers.js";
 
-export const OPS_ENGINE_VERSION = "sesha-ops-intel/1.0.0";
+export const OPS_ENGINE_VERSION = "vidh-ops-intel/1.0.0";
 export const OPS_CYCLE_STAGES = [
   "OBSERVE", "UNDERSTAND", "INVESTIGATE", "REASON", "PLAN", "COORDINATE", "EXECUTE", "VERIFY", "LEARN"
 ];
@@ -460,7 +460,7 @@ export function decideDraftReceipt({ report_id, draft_id, decision, reviewer_not
     ...payload,
     receipt_hash: sha256Hex(canonicalize(payload)),
     delivery_status: "not_sent_no_connector_configured",
-    note: "This receipt records your review decision locally. Sesha has no email, accounting, or bank connector configured in this runtime, so nothing was transmitted. Apply the draft in your own verified system."
+    note: "This receipt records your review decision locally. VIDH has no email, accounting, or bank connector configured in this runtime, so nothing was transmitted. Apply the draft in your own verified system."
   };
 }
 
@@ -494,7 +494,7 @@ export function tasksToCsv(report) {
 
 export function reportToMarkdown(report) {
   const lines = [
-    `# Sesha Operations Investigation — ${report.report_id}`,
+    `# VIDH Operations Investigation — ${report.report_id}`,
     "",
     `> ${report.data_provenance.label}`,
     "",
