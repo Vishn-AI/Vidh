@@ -127,7 +127,17 @@ export async function runCompanyCycle(store, options = {}) {
   };
 
   const state = await store.transaction(data => {
-    const current = data.companyOperator || initialState(now);
+    const defaults = initialState(now);
+    const existing = data.companyOperator || defaults;
+    const current = {
+      ...defaults,
+      ...existing,
+      goals: existing.goals?.length ? existing.goals : defaults.goals,
+      tasks: [
+        ...(existing.tasks || []),
+        ...defaults.tasks.filter(seed => !(existing.tasks || []).some(task => task.workstream === seed.workstream))
+      ]
+    };
     const next = {
       ...current,
       lastCycleAt: report.completedAt,
