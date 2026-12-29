@@ -1,0 +1,91 @@
+name: Windows desktop package
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "desktop/**"
+      - "src/**"
+      - "public/**"
+      - "tests/**"
+      - "demo/**"
+      - "functions/**"
+      - "core/**"
+      - "engine/**"
+      - "scripts/**"
+      - "templates/**"
+      - "package.json"
+      - ".github/workflows/windows-desktop.yml"
+  pull_request:
+    paths:
+      - "desktop/**"
+      - "src/**"
+      - "public/**"
+      - "package.json"
+      - ".github/workflows/windows-desktop.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Install backend dependencies
+        run: npm install
+      - name: Verify backend
+        run: |
+          npm run check
+          npm test
+      - name: Publish native desktop client
+        run: dotnet publish desktop/windows/Vidh.Desktop.csproj -c Release -r win-x64 --self-contained true -o desktop-publish
+      - name: Assemble self-contained runtime
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force desktop-publish/runtime | Out-Null
+          robocopy . desktop-publish/runtime /E /XD .git .github desktop desktop-publish .sesha-data .vidh-data /XF Vidh-Windows-Desktop.zip
+          if ($LASTEXITCODE -ge 8) { throw "Runtime file copy failed with robocopy exit code $LASTEXITCODE" }
+          $nodeExe = (Get-Command node).Source
+          $nodeRoot = Split-Path $nodeExe
+          Copy-Item $nodeExe desktop-publish/runtime/node.exe -Force
+          Copy-Item (Join-Path $nodeRoot "npm.cmd") desktop-publish/runtime/npm.cmd -Force
+          Copy-Item (Join-Path $nodeRoot "node_modules/npm") desktop-publish/runtime/node_modules/npm -Recurse -Force
+          if (-not (Test-Path desktop-publish/runtime/src/server.js)) { throw "Backend source was not packaged." }
+          if (-not (Test-Path desktop-publish/runtime/node.exe)) { throw "Node runtime was not packaged." }
+      - name: Smoke test packaged runtime
+        shell: pwsh
+        run: |
+          $env:HOST = "127.0.0.1"
+          $env:PORT = "4188"
+          $env:SESHA_DATA_DIR = Join-Path $env:RUNNER_TEMP "vidh-smoke-data"
+          $p = Start-Process -FilePath desktop-publish/runtime/node.exe -ArgumentList "src/server.js" -WorkingDirectory desktop-publish/runtime -PassThru -WindowStyle Hidden
+          try {
+            $ready = $false
+            for ($i = 0; $i -lt 30; $i++) {
+              Start-Sleep -Seconds 1
+              try {
+                $health = Invoke-RestMethod "http://127.0.0.1:4188/api/health"
+                if ($health.ok) { $ready = $true; break }
+              } catch {}
+            }
+            if (-not $ready) { throw "Packaged runtime did not become healthy." }
+          } finally {
+            Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+          }
+      - name: Archive desktop package
+        shell: pwsh
+        run: Compress-Archive -Path desktop-publish/* -DestinationPath Vidh-Windows-Desktop.zip -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Vidh-Windows-Desktop
+          path: Vidh-Windows-Desktop.zip
+          if-no-files-found: error
+          retention-days: 14
