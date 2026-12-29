@@ -147,7 +147,7 @@ export class JsonStore {
     return (state.orderExceptionCases ?? []).find(item => item.case_id === id) ?? null;
   }
 
-  async updateOrderExceptionCase(id, expectedVersion, updatedCase) {
+  async getCompanyOperator() {\n    return (await this.#read()).companyOperator ?? null;\n  }\n\n  async updateCompanyOperator(operator) {\n    return this.transaction(state => { state.companyOperator = operator; return operator; });\n  }\n\n  async updateOrderExceptionCase(id, expectedVersion, updatedCase) {
     return this.transaction(state => {
       state.orderExceptionCases ??= [];
       const index = state.orderExceptionCases.findIndex(item => item.case_id === id);
