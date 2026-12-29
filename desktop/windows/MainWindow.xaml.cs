@@ -88,6 +88,7 @@ public partial class MainWindow : Window
                 RedirectStandardOutput = true,
                 RedirectStandardError = true
             };
+            start.Environment["PATH"] = runtime + Path.PathSeparator + (Environment.GetEnvironmentVariable("PATH") ?? "");
             start.Environment["HOST"] = "127.0.0.1";
             start.Environment["PORT"] = "4177";
             start.Environment["SESHA_DATA_DIR"] = _dataDirectory;
