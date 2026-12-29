@@ -7,6 +7,13 @@ on:
       - "desktop/**"
       - "src/**"
       - "public/**"
+      - "tests/**"
+      - "demo/**"
+      - "functions/**"
+      - "core/**"
+      - "engine/**"
+      - "scripts/**"
+      - "templates/**"
       - "package.json"
       - ".github/workflows/windows-desktop.yml"
   pull_request:
