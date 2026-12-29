@@ -1,0 +1,143 @@
+<Window x:Class="Vidh.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Vishn" Height="820" Width="1260" MinHeight="680" MinWidth="980"
+        Background="{StaticResource Paper}" Foreground="{StaticResource Ink}"
+        WindowStartupLocation="CenterScreen">
+  <Grid Margin="28">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/>
+      <RowDefinition Height="*"/>
+      <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <DockPanel Grid.Row="0" LastChildFill="True" Margin="0,0,0,22">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+        <Button x:Name="RunCycleButton" Content="Run cycle now" Click="RunCycle_Click"/>
+        <Button Content="Open data folder" Background="#E9D9B8" Foreground="#211B16" Click="OpenData_Click"/>
+      </StackPanel>
+      <StackPanel>
+        <TextBlock Text="VISHN" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Copper}" CharacterSpacing="240"/>
+        <TextBlock Text="Company operator" FontSize="30" FontWeight="SemiBold" Margin="0,4,0,0"/>
+        <TextBlock Text="A persistent local operating process. Evidence first; no fabricated progress." Foreground="{StaticResource Muted}" FontSize="13" Margin="0,4,0,0"/>
+      </StackPanel>
+    </DockPanel>
+
+    <Border Grid.Row="1" Background="{StaticResource Panel}" BorderBrush="#E6D9C6" BorderThickness="1" CornerRadius="8" Padding="18" Margin="0,0,0,18">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="2*"/>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel>
+          <TextBlock Text="RUNTIME" Foreground="{StaticResource Muted}" FontSize="10" FontWeight="SemiBold"/>
+          <TextBlock x:Name="RuntimeStatus" Text="Starting…" FontSize="20" FontWeight="SemiBold" Margin="0,5,0,0"/>
+          <TextBlock x:Name="LastCycleText" Text="Waiting for first cycle" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,4,0,0"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1">
+          <TextBlock Text="CYCLES" Foreground="{StaticResource Muted}" FontSize="10" FontWeight="SemiBold"/>
+          <TextBlock x:Name="CycleCountText" Text="—" FontSize="26" FontWeight="SemiBold" Margin="0,5,0,0"/>
+        </StackPanel>
+        <StackPanel Grid.Column="2">
+          <TextBlock Text="RESPONSIBILITIES" Foreground="{StaticResource Muted}" FontSize="10" FontWeight="SemiBold"/>
+          <TextBlock x:Name="ResponsibilityCountText" Text="—" FontSize="26" FontWeight="SemiBold" Margin="0,5,0,0"/>
+        </StackPanel>
+        <StackPanel Grid.Column="3">
+          <TextBlock Text="PRODUCT ASSETS" Foreground="{StaticResource Muted}" FontSize="10" FontWeight="SemiBold"/>
+          <TextBlock x:Name="AssetCountText" Text="—" FontSize="26" FontWeight="SemiBold" Margin="0,5,0,0"/>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="2">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="1.1*"/>
+        <ColumnDefinition Width="1.9*"/>
+      </Grid.ColumnDefinitions>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*"/>
+      </Grid.RowDefinitions>
+      <Border Grid.Column="0" Background="{StaticResource Panel}" BorderBrush="#E6D9C6" BorderThickness="1" CornerRadius="8" Padding="18" Margin="0,0,12,0">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top">
+            <TextBlock Text="Operating workstreams" FontSize="17" FontWeight="SemiBold"/>
+            <TextBlock Text="Persistent priorities, not claims of completed work." Foreground="{StaticResource Muted}" FontSize="12" Margin="0,4,0,14"/>
+          </StackPanel>
+          <ItemsControl x:Name="WorkstreamsList">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border BorderBrush="#EDE3D5" BorderThickness="0,0,0,1" Padding="0,12">
+                  <StackPanel>
+                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="14"/>
+                    <TextBlock Text="{Binding Status}" Foreground="{StaticResource Copper}" FontSize="11" Margin="0,3,0,0"/>
+                    <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Foreground="{StaticResource Muted}" FontSize="12" Margin="0,5,0,0"/>
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </DockPanel>
+      </Border>
+
+      <Border Grid.Column="1" Background="{StaticResource Panel}" BorderBrush="#E6D9C6" BorderThickness="1" CornerRadius="8" Padding="18" Margin="12,0,0,0">
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
+          <StackPanel Grid.Row="0">
+            <TextBlock Text="Work queue" FontSize="17" FontWeight="SemiBold"/>
+            <TextBlock Text="Tasks persist between sessions. Completion notes are operator-attested, not independently verified." Foreground="{StaticResource Muted}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,12"/>
+          </StackPanel>
+          <Grid Grid.Row="1" Margin="0,0,0,12">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="2*"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="NewTaskTitle" Grid.Column="0" Margin="0,0,8,0" VerticalContentAlignment="Center" ToolTip="New task title"/>
+            <ComboBox x:Name="NewTaskStream" Grid.Column="1" SelectedIndex="0">
+              <ComboBoxItem Content="product"/>
+              <ComboBoxItem Content="customers"/>
+              <ComboBoxItem Content="research"/>
+              <ComboBoxItem Content="intelligence"/>
+            </ComboBox>
+            <Button Grid.Column="2" Content="Add task" Margin="0" Click="AddTask_Click"/>
+          </Grid>
+          <ListView x:Name="TasksList" Grid.Row="2" BorderThickness="0" Background="Transparent">
+            <ListView.ItemTemplate>
+              <DataTemplate>
+                <Border BorderBrush="#EDE3D5" BorderThickness="0,0,0,1" Padding="4,10">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel>
+                      <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="13"/>
+                      <TextBlock Text="{Binding Description}" TextWrapping="Wrap" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,3,0,0"/>
+                      <TextBlock Text="{Binding WorkstreamLabel}" Foreground="{StaticResource Copper}" FontSize="10" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{Binding Status}" VerticalAlignment="Top" Foreground="{StaticResource Muted}" FontSize="11" Margin="12,2,0,0"/>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ListView.ItemTemplate>
+          </ListView>
+          <TextBlock x:Name="QueueCountText" Grid.Row="3" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,10,0,0"/>
+        </Grid>
+      </Border>
+    </Grid>
+
+    <Border Grid.Row="3" Background="#EFE5D5" CornerRadius="6" Padding="12" Margin="0,18,0,0">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Right" Text="Close window to tray · Exit from tray menu to stop" Foreground="{StaticResource Muted}" FontSize="11" VerticalAlignment="Center"/>
+        <TextBlock x:Name="EvidenceText" Text="Waiting for operational evidence…" Foreground="{StaticResource Ink}" FontSize="12" TextWrapping="Wrap"/>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>
