@@ -23,6 +23,7 @@ public partial class MainWindow : Window
     private readonly Forms.NotifyIcon _tray = new();
     private Process? _backend;
     private bool _allowExit;
+    private bool _startupReady;
     private string _dataDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Vishn", "Vidh", "data");
 
     public MainWindow()
@@ -40,7 +41,13 @@ public partial class MainWindow : Window
         _tray.ContextMenuStrip = menu;
         _tray.DoubleClick += (_, _) => Dispatcher.Invoke(ShowFromTray);
         _refreshTimer.Tick += async (_, _) => await RefreshAsync();
-        Loaded += async (_, _) => await StartAsync();
+        Loaded += async (_, _) =>
+        {
+            StartupCheckBox.IsChecked = IsStartupEnabled();
+            _startupReady = true;
+            if (Environment.GetCommandLineArgs().Contains("--background")) { Hide(); _tray.Visible = true; }
+            await StartAsync();
+        };
         Closing += OnClosing;
     }
 
@@ -223,7 +230,7 @@ public partial class MainWindow : Window
         catch (Exception ex) { EvidenceText.Text = "Could not add task: " + ex.Message; }
     }
 
-    private void OpenData_Click(object sender, RoutedEventArgs e)
+    private bool IsStartupEnabled()\n    {\n        using var key = Registry.CurrentUser.OpenSubKey(@"Software\\Microsoft\\Windows\\CurrentVersion\\Run", false);\n        return key?.GetValue("VishnCompanyOperator") is string;\n    }\n\n    private void Startup_Changed(object sender, RoutedEventArgs e)\n    {\n        if (!_startupReady) return;\n        using var key = Registry.CurrentUser.CreateSubKey(@"Software\\Microsoft\\Windows\\CurrentVersion\\Run");\n        if (StartupCheckBox.IsChecked == true)\n            key.SetValue("VishnCompanyOperator", $"\\\"{Environment.ProcessPath}\\\" --background");\n        else\n            key.DeleteValue("VishnCompanyOperator", false);\n    }\n\n    private void OpenData_Click(object sender, RoutedEventArgs e)
     {
         Directory.CreateDirectory(_dataDirectory);
         Process.Start(new ProcessStartInfo("explorer.exe", _dataDirectory) { UseShellExecute = true });
