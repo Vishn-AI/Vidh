@@ -15,7 +15,11 @@ npm start
 
 Open `http://127.0.0.1:4177`. Local state remains in `.vidh-data/state.json` unless `SESHA_DATA_DIR` is set; these storage identifiers are retained for deployment compatibility and are not product-facing names.
 
-## Continuous local company operator\n\nThe local Node runtime includes a persistent company-operations cycle and console at `/operator.html`. It audits Git state, runs the fixed repository checks and test suite with time limits, records product responsibility/asset counts, and maintains product, customer, research and intelligence work queues. Start with `npm start` and keep the process running. The operator API is local-only by default. It does not claim to acquire customers, publish marketing, research the live web, rewrite source, deploy releases or generate revenue. See [the operator guide](docs/continuous-company-operator.md).\n\n## Current deployed investigation workflow
+## Continuous local company operator
+
+The local Node runtime includes a persistent company-operations cycle and console at `/operator.html`. It audits Git state, runs the fixed repository checks and test suite with time limits, records product responsibility/asset counts, and maintains product, customer, research and intelligence work queues. Start with `npm start` and keep the process running. The operator API is local-only by default. It does not claim to acquire customers, publish marketing, research the live web, rewrite source, deploy releases or generate revenue. See [the operator guide](docs/continuous-company-operator.md).
+
+## Current deployed investigation workflow
 
 1. Accept public website URLs and user-supplied financial CSV/JSON records.
 2. Fetch public pages through a read-only GET boundary; retain fetch failures and unexamined pages.
