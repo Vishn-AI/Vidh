@@ -46,7 +46,11 @@ jobs:
           New-Item -ItemType Directory -Force desktop-publish/runtime | Out-Null
           robocopy . desktop-publish/runtime /E /XD .git .github desktop desktop-publish .sesha-data .vidh-data /XF Vidh-Windows-Desktop.zip
           if ($LASTEXITCODE -ge 8) { throw "Runtime file copy failed with robocopy exit code $LASTEXITCODE" }
-          Copy-Item (Get-Command node).Source desktop-publish/runtime/node.exe -Force
+          $nodeExe = (Get-Command node).Source
+          $nodeRoot = Split-Path $nodeExe
+          Copy-Item $nodeExe desktop-publish/runtime/node.exe -Force
+          Copy-Item (Join-Path $nodeRoot "npm.cmd") desktop-publish/runtime/npm.cmd -Force
+          Copy-Item (Join-Path $nodeRoot "node_modules/npm") desktop-publish/runtime/node_modules/npm -Recurse -Force
           if (-not (Test-Path desktop-publish/runtime/src/server.js)) { throw "Backend source was not packaged." }
           if (-not (Test-Path desktop-publish/runtime/node.exe)) { throw "Node runtime was not packaged." }
       - name: Smoke test packaged runtime
