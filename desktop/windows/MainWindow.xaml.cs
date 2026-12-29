@@ -230,7 +230,7 @@ public partial class MainWindow : Window
         catch (Exception ex) { EvidenceText.Text = "Could not add task: " + ex.Message; }
     }
 
-    private bool IsStartupEnabled()\n    {\n        using var key = Registry.CurrentUser.OpenSubKey(@"Software\\Microsoft\\Windows\\CurrentVersion\\Run", false);\n        return key?.GetValue("VishnCompanyOperator") is string;\n    }\n\n    private void Startup_Changed(object sender, RoutedEventArgs e)\n    {\n        if (!_startupReady) return;\n        using var key = Registry.CurrentUser.CreateSubKey(@"Software\\Microsoft\\Windows\\CurrentVersion\\Run");\n        if (StartupCheckBox.IsChecked == true)\n            key.SetValue("VishnCompanyOperator", $"\\\"{Environment.ProcessPath}\\\" --background");\n        else\n            key.DeleteValue("VishnCompanyOperator", false);\n    }\n\n    private void OpenData_Click(object sender, RoutedEventArgs e)
+    private bool IsStartupEnabled()\n    {\n        using var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run", false);\n        return key?.GetValue("VishnCompanyOperator") is string;\n    }\n\n    private void Startup_Changed(object sender, RoutedEventArgs e)\n    {\n        if (!_startupReady) return;\n        using var key = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run");\n        if (StartupCheckBox.IsChecked == true)\n            key.SetValue("VishnCompanyOperator", string.Concat("\"", Environment.ProcessPath, "\" --background"));
     {
         Directory.CreateDirectory(_dataDirectory);
         Process.Start(new ProcessStartInfo("explorer.exe", _dataDirectory) { UseShellExecute = true });
