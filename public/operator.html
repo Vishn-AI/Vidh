@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f3e8">
+  <title>Vishn | Company Operator</title>
+  <style>
+    :root{color-scheme:light;--paper:#f8f3e8;--ink:#211b16;--muted:#766b5f;--line:#ded4c3;--panel:#fffdf8;--accent:#8d5c38;--green:#315f45;--red:#8d3e32}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+    main{max-width:1120px;margin:0 auto;padding:32px 22px 72px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px}
+    a{color:inherit}.brand{font-weight:650;text-decoration:none;letter-spacing:.04em}.brand span{color:var(--accent);margin-right:8px}
+    h1{font:500 clamp(32px,5vw,48px)/1.08 Georgia,serif;margin:34px 0 8px}.intro{max-width:760px;color:var(--muted);margin:0 0 24px}
+    button,input,select,textarea{font:inherit}button{border:1px solid var(--line);background:var(--panel);padding:10px 14px;border-radius:8px;color:var(--ink);cursor:pointer}button.primary{background:var(--ink);color:white;border-color:var(--ink)}button:disabled{opacity:.5;cursor:wait}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.metric{font:500 28px/1.2 Georgia,serif}.muted,small{color:var(--muted)}.label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .columns{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.panel h2{font:500 23px Georgia,serif;margin:0 0 12px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.status{font-size:12px;text-transform:uppercase;letter-spacing:.06em}.ok{color:var(--green)}.bad{color:var(--red)}
+    .workstream{padding:12px 0;border-top:1px solid var(--line)}.workstream:first-of-type{border-top:0}.task{padding:12px 0;border-top:1px solid var(--line)}.task p{margin:5px 0;color:var(--muted)}.task-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    form{display:grid;gap:9px}input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:#fff}.task-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.report{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4eee3;border-radius:8px;padding:12px;font:12px/1.5 ui-monospace,monospace;max-height:320px;overflow:auto}
+    .notice{margin:16px 0;padding:12px 14px;border-left:3px solid var(--accent);background:#f1e7d7;color:#514537}.footer{margin-top:18px;color:var(--muted);font-size:12px}
+    @media(max-width:780px){.grid{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.top{align-items:flex-start}.task-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="top"><a class="brand" href="/"><span>|v⟩</span> VISHN / VIDH</a><a href="/">Return to product</a></div>
+  <h1>Company operator</h1>
+  <p class="intro">A persistent local operating loop for product reliability, customer discovery, research and independent intelligence. It audits the repository, runs fixed checks, preserves work queues and reports evidence. It does not pretend that queued work is completed growth.</p>
+  <div class="notice"><strong>Local runtime only.</strong> Run VIDH with <code>npm start</code> on your machine. Keep the process running for recurring cycles. This page is not available as an autonomous operator on the public evaluation deployment.</div>
+  <div class="row"><div><div class="label">Operator status</div><div id="status">Connecting…</div></div><div class="task-controls"><button id="refresh">Refresh</button><button class="primary" id="run">Run cycle now</button></div></div>
+  <section class="grid">
+    <div class="card"><div class="label">Cycles recorded</div><div class="metric" id="cycles">—</div><small>Persistent local history</small></div>
+    <div class="card"><div class="label">Work items</div><div class="metric" id="tasks">—</div><small>Across four workstreams</small></div>
+    <div class="card"><div class="label">Product responsibilities</div><div class="metric" id="responsibilities">—</div><small>Observed in local state</small></div>
+    <div class="card"><div class="label">Latest cycle</div><div class="metric" id="latest">—</div><small id="latest-time">No cycle yet</small></div>
+  </section>
+  <div class="columns">
+    <section class="panel"><h2>Operating workstreams</h2><div id="goals" class="muted">Loading…</div></section>
+    <section class="panel"><h2>Add a work item</h2><form id="task-form"><div class="task-grid"><select id="workstream"><option value="product">Product</option><option value="customers">Customers</option><option value="research">Research</option><option value="intelligence">Intelligence</option></select><select id="priority"><option value="1">Priority 1</option><option value="2">Priority 2</option><option value="3" selected>Priority 3</option><option value="4">Priority 4</option><option value="5">Priority 5</option></select></div><input id="title" maxlength="180" placeholder="Work item title" required><textarea id="description" rows="3" maxlength="2000" placeholder="Definition of done, evidence required and constraints"></textarea><button class="primary" type="submit">Add to operating queue</button></form></section>
+  </div>
+  <section class="panel" style="margin-top:14px"><div class="row"><h2>Persistent work queue</h2><span class="muted" id="queue-count"></span></div><div id="queue">Loading…</div></section>
+  <section class="panel" style="margin-top:14px"><h2>Latest cycle evidence</h2><div id="evidence" class="report">No report recorded.</div></section>
+  <p class="footer">A completed task is operator-attested unless its result has been independently verified. Passing repository tests does not establish customer acquisition, revenue, security or product-market fit.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+async function api(path,options={}){const response=await fetch(path,{...options,headers:{"content-type":"application/json",...(options.headers||{})}});const data=await response.json();if(!response.ok)throw new Error(data.error||"Request failed");return data}
+function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(data){
+ $("status").textContent=data.running?"Running locally":"Stopped";
+ $("cycles").textContent=data.cycleCount??0;$("tasks").textContent=(data.tasks||[]).length;
+ const report=data.latest;$("responsibilities").textContent=report?.observation?.product?.responsibilityCount??"—";
+ $("latest").textContent=report?.status||"—";$("latest-time").textContent=report?.completedAt?new Date(report.completedAt).toLocaleString():"No cycle yet";
+ $("goals").innerHTML=(data.goals||[]).map(goal=>'<div class="workstream"><div class="row"><strong>'+esc(goal.title)+'</strong><span class="status">'+esc(goal.status)+'</span></div></div>').join("")||"No goals configured.";
+ const tasks=data.tasks||[];$("queue-count").textContent=tasks.length+" items";
+ $("queue").innerHTML=tasks.map(task=>'<article class="task"><div class="row"><strong>'+esc(task.title)+'</strong><span class="status">'+esc(task.status)+'</span></div><small>'+esc(task.workstream)+' · priority '+esc(task.priority)+'</small><p>'+esc(task.description)+'</p><div class="task-controls"><select data-status="'+esc(task.id)+'"><option value="queued">Queued</option><option value="in_progress">In progress</option><option value="blocked">Blocked</option><option value="completed">Completed · operator attestation</option></select><input data-evidence="'+esc(task.id)+'" placeholder="Required evidence note for completion"><button data-update="'+esc(task.id)+'">Update</button></div></article>').join("")||'<p class="muted">No work items yet.</p>';
+ for(const task of tasks){const select=document.querySelector('[data-status="'+task.id+'"]');if(select)select.value=task.status}
+ $("evidence").textContent=report?JSON.stringify({status:report.status,repository:report.observation.repository,engineering:{staticChecks:report.observation.engineering.staticChecks?.ok,tests:report.observation.engineering.tests?.ok},product:report.observation.product,verifiedAchievements:report.verifiedAchievements,limitations:report.limitations},null,2):"No report recorded.";
+ document.querySelectorAll("[data-update]").forEach(button=>button.addEventListener("click",async()=>{const id=button.dataset.update;const status=document.querySelector('[data-status="'+id+'"]').value;const evidence=document.querySelector('[data-evidence="'+id+'"]').value;try{await api("/api/company/operator/tasks/"+id+"/update",{method:"POST",body:JSON.stringify({status,evidence})});await refresh()}catch(error){alert(error.message)}}));
+}
+async function refresh(){try{render(await api("/api/company/operator"))}catch(error){$("status").textContent=error.message;$("evidence").textContent="Start the local Node server with npm start, then refresh."}}
+$("refresh").addEventListener("click",refresh);
+$("run").addEventListener("click",async()=>{const button=$("run");button.disabled=true;button.textContent="Running bounded checks…";try{render(await api("/api/company/operator/cycle",{method:"POST",body:"{}"}))}catch(error){alert(error.message)}finally{button.disabled=false;button.textContent="Run cycle now"}});
+$("task-form").addEventListener("submit",async event=>{event.preventDefault();try{await api("/api/company/operator/tasks",{method:"POST",body:JSON.stringify({workstream:$("workstream").value,priority:Number($("priority").value),title:$("title").value,description:$("description").value})});$("task-form").reset();await refresh()}catch(error){alert(error.message)}});
+refresh();setInterval(refresh,30000);
+</script>
+</body>
+</html>
