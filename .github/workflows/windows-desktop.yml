@@ -44,10 +44,9 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force desktop-publish/runtime | Out-Null
-          Copy-Item src, public, functions, core, engine, scripts, node_modules, package.json -Destination desktop-publish/runtime -Recurse -Force -ErrorAction SilentlyContinue
+          robocopy . desktop-publish/runtime /E /XD .git .github desktop desktop-publish .sesha-data .vidh-data /XF Vidh-Windows-Desktop.zip
+          if ($LASTEXITCODE -ge 8) { throw "Runtime file copy failed with robocopy exit code $LASTEXITCODE" }
           Copy-Item (Get-Command node).Source desktop-publish/runtime/node.exe -Force
-          if (Test-Path templates) { Copy-Item templates desktop-publish/runtime -Recurse -Force }
-          if (Test-Path data) { Copy-Item data desktop-publish/runtime -Recurse -Force }
           if (-not (Test-Path desktop-publish/runtime/src/server.js)) { throw "Backend source was not packaged." }
           if (-not (Test-Path desktop-publish/runtime/node.exe)) { throw "Node runtime was not packaged." }
       - name: Smoke test packaged runtime
