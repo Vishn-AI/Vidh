@@ -147,6 +147,14 @@ export class JsonStore {
     return (state.orderExceptionCases ?? []).find(item => item.case_id === id) ?? null;
   }
 
+  async getCompanyOperator() {
+    return (await this.#read()).companyOperator ?? null;
+  }
+
+  async updateCompanyOperator(operator) {
+    return this.transaction(state => { state.companyOperator = operator; return operator; });
+  }
+
   async updateOrderExceptionCase(id, expectedVersion, updatedCase) {
     return this.transaction(state => {
       state.orderExceptionCases ??= [];

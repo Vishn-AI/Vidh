@@ -12,12 +12,14 @@ import { assessReceivables } from "./core/operations.js";
 import { optimiseReceivablesQueue } from "./core/receivables-optimiser.js";
 import { reviewResponsibilities, reviewReceivablesWithVishn, respondInWorkspace, orchestrateBusinessOperations } from "./core/intelligence.js";
 import { startAutonomousRuntime } from "./core/scheduler.js";
+import { startCompanyOperatingLoop } from "./core/company-operator.js";
 import { handleOpsIntelRequest, isOpsIntelPath } from "./core/ops-intel/routes.js";
 
 const root = resolve(fileURLToPath(new URL("../public", import.meta.url)));
 const store = new JsonStore(process.env.SESHA_DATA_DIR || process.env.NORBERT_DATA_DIR || resolve(".sesha-data"));
 await store.init();
 const runtime = startAutonomousRuntime(store);
+const companyOperator = startCompanyOperatingLoop(store, { intervalMs: Number(process.env.VIDH_OPERATOR_INTERVAL_MS) || 30 * 60 * 1000 });
 
 const json = (res, status, data) => {
   res.writeHead(status, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
@@ -54,6 +56,47 @@ const server = createServer(async (req, res) => {
     }
     if (req.method === "GET" && url.pathname === "/api/health") return json(res, 200, { ok: true, service: "vidh", persistence: "local-json", mode: "vishn_intelligence_autonomy", modelFree: true, intelligenceEngine: "vishn-independent-intelligence", emailDeliveryConfigured: Boolean(process.env.SESHA_EMAIL_API_KEY && process.env.SESHA_EMAIL_FROM) });
     if (req.method === "GET" && url.pathname === "/api/runtime/status") return json(res, 200, runtime.status());
+    if (req.method === "GET" && url.pathname === "/api/company/operator") return json(res, 200, await companyOperator.status());
+    if (req.method === "POST" && url.pathname === "/api/company/operator/cycle") {
+      await companyOperator.wake();
+      return json(res, 200, await companyOperator.status());
+    }
+    if (req.method === "POST" && url.pathname === "/api/company/operator/tasks") {
+      const input = await body(req);
+      const title = typeof input.title === "string" ? input.title.trim().slice(0, 180) : "";
+      const description = typeof input.description === "string" ? input.description.trim().slice(0, 2000) : "";
+      const workstream = ["product", "customers", "research", "intelligence"].includes(input.workstream) ? input.workstream : "";
+      if (!title || !workstream) return json(res, 400, { error: "A title and valid workstream are required." });
+      const task = { id: randomUUID(), title, description, workstream, priority: Math.max(1, Math.min(5, Number(input.priority) || 3)), status: "queued", createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), evidence: [] };
+      await store.transaction(state => {
+        const operator = state.companyOperator || { version: 1, enabled: true, createdAt: new Date().toISOString(), cycleCount: 0, goals: [], tasks: [], history: [], learning: [], latest: null };
+        operator.tasks = [task, ...(operator.tasks || [])].slice(0, 500);
+        state.companyOperator = operator;
+      });
+      return json(res, 201, { task });
+    }
+    const operatorTaskMatch = url.pathname.match(/^\/api\/company\/operator\/tasks\/([a-f0-9-]{36})\/update$/i);
+    if (req.method === "POST" && operatorTaskMatch) {
+      const input = await body(req);
+      const allowed = ["queued", "in_progress", "blocked", "completed"];
+      if (!allowed.includes(input.status)) return json(res, 400, { error: "Unsupported task status." });
+      const evidence = typeof input.evidence === "string" ? input.evidence.trim().slice(0, 2000) : "";
+      if (input.status === "completed" && evidence.length < 20) return json(res, 400, { error: "A completion note of at least 20 characters is required." });
+      let updated = null;
+      await store.transaction(state => {
+        const operator = state.companyOperator;
+        const task = operator?.tasks?.find(item => item.id === operatorTaskMatch[1]);
+        if (!task) return;
+        updated = { ...task, status: input.status, updatedAt: new Date().toISOString(), evidence: input.status === "completed" ? [...(task.evidence || []), { at: new Date().toISOString(), basis: "operator_attested_unverified", note: evidence }] : (task.evidence || []) };
+        operator.tasks = operator.tasks.map(item => item.id === task.id ? updated : item);
+        if (input.status === "completed") {
+          operator.learning ??= [];
+          operator.learning.push({ at: updated.updatedAt, kind: "operator_attested_task_outcome", taskId: task.id, verified: false, note: evidence });
+          operator.learning = operator.learning.slice(-500);
+        }
+      });
+      return updated ? json(res, 200, { task: updated }) : json(res, 404, { error: "Operator task not found." });
+    }
     if (req.method === "POST" && url.pathname === "/api/intelligence/orchestrate") {
       const input = await body(req);
       const result = await orchestrateBusinessOperations(input);
@@ -257,6 +300,7 @@ server.listen(port, host, () => {
 });
 
 for (const signal of ["SIGINT", "SIGTERM"]) {
+  process.on(signal, () => companyOperator.stop());
   process.on(signal, () => {
     server.close(error => {
       if (error) {
