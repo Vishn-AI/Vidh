@@ -17,7 +17,7 @@ function boundedProcess(command, args, options = {}) {
   return new Promise(resolveResult => {
     const child = spawn(command, args, {
       cwd: options.cwd || process.cwd(),
-      shell: false,
+      shell: process.platform === "win32" && command.toLowerCase().endsWith(".cmd"),
       windowsHide: true,
       env: { ...process.env, CI: "1", FORCE_COLOR: "0" },
       stdio: ["ignore", "pipe", "pipe"]
