@@ -15,9 +15,10 @@
       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
         <Button x:Name="RunCycleButton" Content="Run cycle now" Click="RunCycle_Click"/>
         <Button Content="Open data folder" Background="#E9D9B8" Foreground="#211B16" Click="OpenData_Click"/>
+        <CheckBox x:Name="StartupCheckBox" Content="Start at sign-in" VerticalAlignment="Center" Margin="8,0,0,0" Checked="Startup_Changed" Unchecked="Startup_Changed"/>
       </StackPanel>
       <StackPanel>
-        <TextBlock Text="VISHN" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Copper}" CharacterSpacing="240"/>
+        <TextBlock Text="VISHN" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Copper}"/>
         <TextBlock Text="Company operator" FontSize="30" FontWeight="SemiBold" Margin="0,4,0,0"/>
         <TextBlock Text="A persistent local operating process. Evidence first; no fabricated progress." Foreground="{StaticResource Muted}" FontSize="13" Margin="0,4,0,0"/>
       </StackPanel>
