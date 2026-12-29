@@ -11,13 +11,13 @@ import { sendProposalEmail, validateEmail, proposalContentHash } from "./core/de
 import { assessReceivables } from "./core/operations.js";
 import { optimiseReceivablesQueue } from "./core/receivables-optimiser.js";
 import { reviewResponsibilities, reviewReceivablesWithVishn, respondInWorkspace, orchestrateBusinessOperations } from "./core/intelligence.js";
-import { startAutonomousRuntime } from "./core/scheduler.js";
+import { startAutonomousRuntime } from "./core/scheduler.js";\nimport { startCompanyOperatingLoop } from "./core/company-operator.js";
 import { handleOpsIntelRequest, isOpsIntelPath } from "./core/ops-intel/routes.js";
 
 const root = resolve(fileURLToPath(new URL("../public", import.meta.url)));
 const store = new JsonStore(process.env.SESHA_DATA_DIR || process.env.NORBERT_DATA_DIR || resolve(".sesha-data"));
 await store.init();
-const runtime = startAutonomousRuntime(store);
+const runtime = startAutonomousRuntime(store);\nconst companyOperator = startCompanyOperatingLoop(store, { intervalMs: Number(process.env.VIDH_OPERATOR_INTERVAL_MS) || 30 * 60 * 1000 });
 
 const json = (res, status, data) => {
   res.writeHead(status, { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" });
@@ -53,7 +53,7 @@ const server = createServer(async (req, res) => {
       }
     }
     if (req.method === "GET" && url.pathname === "/api/health") return json(res, 200, { ok: true, service: "vidh", persistence: "local-json", mode: "vishn_intelligence_autonomy", modelFree: true, intelligenceEngine: "vishn-independent-intelligence", emailDeliveryConfigured: Boolean(process.env.SESHA_EMAIL_API_KEY && process.env.SESHA_EMAIL_FROM) });
-    if (req.method === "GET" && url.pathname === "/api/runtime/status") return json(res, 200, runtime.status());
+    if (req.method === "GET" && url.pathname === "/api/runtime/status") return json(res, 200, runtime.status());\n    if (req.method === "GET" && url.pathname === "/api/company/operator") return json(res, 200, await companyOperator.status());\n    if (req.method === "POST" && url.pathname === "/api/company/operator/cycle") {\n      await companyOperator.wake();\n      return json(res, 200, await companyOperator.status());\n    }\n    if (req.method === "POST" && url.pathname === "/api/company/operator/tasks") {\n      const input = await body(req);\n      const title = typeof input.title === "string" ? input.title.trim().slice(0, 180) : "";\n      const description = typeof input.description === "string" ? input.description.trim().slice(0, 2000) : "";\n      const workstream = ["product", "customers", "research", "intelligence"].includes(input.workstream) ? input.workstream : "";\n      if (!title || !workstream) return json(res, 400, { error: "A title and valid workstream are required." });\n      const task = { id: randomUUID(), title, description, workstream, priority: Math.max(1, Math.min(5, Number(input.priority) || 3)), status: "queued", createdAt: new Date().toISOString(), updatedAt: new Date().toISOString(), evidence: [] };\n      await store.transaction(state => {\n        const operator = state.companyOperator || { version: 1, enabled: true, createdAt: new Date().toISOString(), cycleCount: 0, goals: [], tasks: [], history: [], learning: [], latest: null };\n        operator.tasks = [task, ...(operator.tasks || [])].slice(0, 500);\n        state.companyOperator = operator;\n      });\n      return json(res, 201, { task });\n    }
     if (req.method === "POST" && url.pathname === "/api/intelligence/orchestrate") {
       const input = await body(req);
       const result = await orchestrateBusinessOperations(input);
@@ -256,7 +256,7 @@ server.listen(port, host, () => {
   console.log(`VIDH listening at http://${host}:${port}`);
 });
 
-for (const signal of ["SIGINT", "SIGTERM"]) {
+for (const signal of ["SIGINT", "SIGTERM"]) {\n  process.on(signal, () => companyOperator.stop());
   process.on(signal, () => {
     server.close(error => {
       if (error) {
