@@ -54,7 +54,7 @@ const server = createServer(async (req, res) => {
         return;
       }
     }
-    if (req.method === "GET" && url.pathname === "/api/health") return json(res, 200, { ok: true, service: "vidh", persistence: "local-json", mode: "vishn_intelligence_autonomy", modelFree: true, intelligenceEngine: "vishn-independent-intelligence", emailDeliveryConfigured: Boolean(process.env.SESHA_EMAIL_API_KEY && process.env.SESHA_EMAIL_FROM) });
+    if (req.method === "GET" && url.pathname === "/api/health") return json(res, 200, { ok: true, service: "vishn", persistence: "local-json", mode: "vishn_intelligence_autonomy", modelFree: true, intelligenceEngine: "vishn-independent-intelligence", emailDeliveryConfigured: Boolean(process.env.SESHA_EMAIL_API_KEY && process.env.SESHA_EMAIL_FROM) });
     if (req.method === "GET" && url.pathname === "/api/runtime/status") return json(res, 200, runtime.status());
     if (req.method === "GET" && url.pathname === "/api/company/operator") return json(res, 200, await companyOperator.status());
     if (req.method === "POST" && url.pathname === "/api/company/operator/cycle") {
