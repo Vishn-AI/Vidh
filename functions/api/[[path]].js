@@ -1,6 +1,6 @@
 export async function onRequest({ request, env }) {
   if (!env || !env.SESHA_API) {
-    return new Response(JSON.stringify({ error: "VIDH backend service binding is not configured." }), {
+    return new Response(JSON.stringify({ error: "Vishn backend service binding is not configured." }), {
       status: 503,
       headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
     });
@@ -14,9 +14,9 @@ export async function onRequest({ request, env }) {
     headers.delete("content-length");
     headers.delete("content-encoding");
     headers.set("cache-control", "no-store");
-    if (path === "/api/health") body.service = "vidh";
+    if (path === "/api/health") body.service = "vishn";
     if (path === "/api/investigations/capabilities" && typeof body.engine_version === "string") {
-      body.engine_version = body.engine_version.replace(/^sesha-/i, "vidh-");
+      body.engine_version = body.engine_version.replace(/^sesha-/i, "vishn-");
     }
     return new Response(JSON.stringify(body), { status: response.status, headers });
   }

@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#22211f">
-  <meta name="description" content="VIDH reviews business records and produces source-linked operational findings and next steps.">
-  <title>VIDH / Vishn</title>
-  <meta name="application-name" content="VIDH">
+  <meta name="description" content="Vishn reviews business records and produces source-linked operational findings and next steps.">
+  <title>Vishn / Vishn</title>
+  <meta name="application-name" content="Vishn">
   <link rel="icon" href="/vishn-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,18 +19,19 @@
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-top">
-      <a class="brand" href="/" aria-label="VIDH home"><span class="vidh-mark" aria-hidden="true">|v⟩</span><span class="vidh-wordmark">VIDH</span></a>
+      <a class="brand" href="/" aria-label="Vishn home"><span class="vishn-mark" aria-hidden="true">|v⟩</span><span class="vishn-wordmark">Vishn</span></a>
       <button class="icon-button close-sidebar" id="close-sidebar" aria-label="Close sidebar">×</button>
       <button class="icon-button sidebar-toggle" id="sidebar-collapse" aria-label="Collapse sidebar">☰</button>
     </div>
-    <button class="new-task" id="new-task"><span class="new-task-icon">＋</span><span>New chat</span><kbd>Ctrl K</kbd></button>
+    <button class="new-task" id="new-task"><span class="new-task-icon">＋</span><span>New review</span><kbd>Ctrl K</kbd></button>
     <button class="side-link search-link" id="search-link"><span class="side-icon">⌕</span> Search workspace</button>
+    <a class="side-link" href="/business.html"><span class="side-icon">⌂</span> How Vishn works</a>
     <div class="side-section primary-tools">
       <div class="side-label">WORKSPACE</div>
-      <button class="side-link mode-link selected" id="chat-link" data-mode="chat"><span class="side-icon">◌</span> Chat</button>
-      <button class="side-link mode-link" id="create-link" data-mode="create"><span class="side-icon">＋</span> Create</button>
-      <button class="side-link mode-link" id="upload-link" data-mode="upload"><span class="side-icon">↥</span> Upload records</button>
-      <button class="side-link mode-link" id="work-link" data-mode="work"><span class="side-icon">▤</span> Work</button>
+      <button class="side-link mode-link selected" id="chat-link" data-mode="chat"><span class="side-icon">◌</span> Workspace</button>
+      <button class="side-link mode-link" id="create-link" data-mode="create"><span class="side-icon">＋</span> Prepare action</button>
+      <button class="side-link mode-link" id="upload-link" data-mode="upload"><span class="side-icon">↥</span> Import records</button>
+      <button class="side-link mode-link" id="work-link" data-mode="work"><span class="side-icon">▤</span> Review queue</button>
     </div>
     <div class="side-section">
       <div class="side-label">BUSINESS OPERATIONS</div>
@@ -48,10 +49,10 @@
       <div id="recent-list"><p class="sidebar-empty">Your tasks will appear here.</p></div>
     </div>
     <div class="sidebar-bottom">
-      <div class="runtime-card"><span class="runtime-dot" id="runtime-dot"></span><div><strong id="runtime-label">Checking runtime</strong><small id="runtime-detail">Connecting to VIDH</small></div></div>
+      <div class="runtime-card"><span class="runtime-dot" id="runtime-dot"></span><div><strong id="runtime-label">Checking runtime</strong><small id="runtime-detail">Connecting to Vishn</small></div></div>
       <div class="sidebar-account">
         <div class="account-avatar">V</div>
-        <div class="account-copy"><strong>VIDH workspace</strong><small>Public evaluation · session workspace</small></div>
+        <div class="account-copy"><strong>Vishn workspace</strong><small>Public evaluation · session workspace</small></div>
         <span class="account-menu">···</span>
       </div>
     </div>
@@ -60,16 +61,16 @@
   <main class="main-panel">
     <header class="chat-header">
       <button class="icon-button open-sidebar" id="open-sidebar" aria-label="Open sidebar">☰</button>
-      <div class="header-product"><span class="header-product-mark" aria-hidden="true">|v⟩</span><span class="header-product-name vidh-wordmark">VIDH</span><span class="header-divider">/</span><span class="header-context" id="header-context">Chat</span><span class="chevron">⌄</span></div>
+      <div class="header-product"><span class="header-product-mark" aria-hidden="true">|v⟩</span><span class="header-product-name vishn-wordmark">Vishn</span><span class="header-divider">/</span><span class="header-context" id="header-context">Chat</span><span class="chevron">⌄</span></div>
       <div class="header-right"><span class="workspace-tag"><i></i><span id="header-state">Connecting</span></span></div>
     </header>
     <div class="workspace-safety" role="note"><span class="safety-mark" aria-hidden="true">i</span><span><strong>Public evaluation environment.</strong> Use synthetic data only. This workspace is not approved for confidential company records and does not provide verified tenant isolation or a completed security review.</span><a href="https://vishn.pages.dev/policy" target="_blank" rel="noreferrer">Safety policy</a></div>
 
     <section class="conversation" id="conversation">
       <div class="welcome sesha-welcome" id="welcome">
-        <div class="welcome-eyebrow">VIDH / BUSINESS OPERATIONS</div>
+        <div class="welcome-eyebrow">Vishn / BUSINESS OPERATIONS</div>
         <h1>Good work begins with <em>clear evidence.</em></h1>
-        <p>Ask about recorded work, examine supported financial records or start a defined business task. VIDH works only within the capabilities, evidence and permissions available in this workspace.</p>
+        <p>Ask about recorded work, examine supported financial records or start a defined business task. Vishn works only within the capabilities, evidence and permissions available in this workspace.</p>
         <div class="welcome-actions">
           <button class="investigate-launch-card" type="button" id="open-investigate-card"><span class="suggestion-icon">⌕</span><span class="suggestion-copy"><strong>Investigate financial records</strong><small>Reconcile invoices, payments and expense records.</small></span><span class="suggestion-arrow">↗</span></button>
           <a class="investigate-launch-card" href="/orchestrate.html"><span class="suggestion-icon">◎</span><span class="suggestion-copy"><strong>Review business operations</strong><small>Inspect priorities, exceptions and outstanding work.</small></span><span class="suggestion-arrow">↗</span></a>
@@ -95,7 +96,7 @@
         <div class="task-progress" id="task-progress"></div>
         <div class="task-columns">
           <section class="task-section"><div class="section-kicker">WORK RECORD</div><h3>Execution history</h3><div id="operations-list"></div></section>
-          <section class="task-section"><div class="section-kicker">CURRENT POSITION</div><h3>What VIDH knows</h3><div id="task-findings"></div></section>
+          <section class="task-section"><div class="section-kicker">CURRENT POSITION</div><h3>What Vishn knows</h3><div id="task-findings"></div></section>
         </div>
         <section class="task-section asset-section" id="asset-section"><div class="section-kicker">OUTPUT</div><h3>Working document</h3><div id="asset-content"></div></section>
         <section class="task-section" id="approval-section"></section>
@@ -115,10 +116,10 @@
       </div>
       <form class="composer" id="composer">
         <button type="button" class="composer-add" id="attach-button" aria-label="Attach source information" title="Attach source records">＋</button>
-        <textarea id="prompt" rows="1" placeholder="Message VIDH…" aria-label="Message VIDH"></textarea>
+        <textarea id="prompt" rows="1" placeholder="Message Vishn…" aria-label="Message Vishn"></textarea>
         <div class="composer-bottom"><span class="composer-hint">Enter to send · Shift + Enter for a new line</span><div class="composer-actions"><span class="composer-mode">Native operational reasoning</span><button class="send-button" id="send-button" type="submit" aria-label="Send message">↑</button></div></div>
       </form>
-      <div class="composer-disclaimer">VIDH can make mistakes. Verify source records and review every proposed action. Public evaluation: synthetic data only.</div>
+      <div class="composer-disclaimer">Vishn can make mistakes. Verify source records and review every proposed action. Public evaluation: synthetic data only.</div>
     </div>
   </main>
 </div>

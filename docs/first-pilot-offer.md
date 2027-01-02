@@ -1,6 +1,6 @@
 # Freight invoice short-pay pilot
 
-**Product:** VIDH (|v⟩), by Vishn  
+**Product:** Vishn,   
 **Initial vertical:** Freight carriers, freight brokers and 3PL finance operations  
 **Workflow:** Disputed and short-paid freight invoices  
 **Release state:** Evaluation workflow implemented; trusted source verification and production customer-data controls are not yet configured.

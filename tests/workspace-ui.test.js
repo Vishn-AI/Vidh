@@ -5,7 +5,7 @@ import { join } from "node:path";
 
 const root = new URL("..", import.meta.url).pathname;
 
-test("VIDH exposes working chat, create, upload, work and search modes", () => {
+test("Vishn exposes working chat, create, upload, work and search modes", () => {
   const app = readFileSync(join(root, "public/app.js"), "utf8");
   const html = readFileSync(join(root, "public/index.html"), "utf8");
   for (const mode of ["chat", "create", "upload", "work"]) {
@@ -14,11 +14,11 @@ test("VIDH exposes working chat, create, upload, work and search modes", () => {
   assert.ok(app.includes('activeMode==="create"'));
   assert.ok(app.includes('activeMode==="search"'));
   assert.ok(app.includes("async function showWork()"));
-  assert.ok(html.includes('class="vidh-mark"'));
-  assert.ok(html.includes("Upload records"));
+  assert.ok(html.includes('class="vishn-mark"'));
+  assert.ok(html.includes("Import records"));
   assert.ok(html.includes("RECENT WORK"));
   assert.ok(html.includes("|v⟩"));
-  assert.ok(html.includes('class="vidh-wordmark">VIDH</span>'));
+  assert.ok(html.includes('class="vishn-wordmark">Vishn</span>'));
   assert.ok(app.includes('api("/api/responsibilities")'));
   assert.ok(app.includes('api("/api/activity")'));
 });
@@ -36,11 +36,11 @@ test("assistant responses expose evidence, uncertainty and next steps", () => {
   assert.ok(app.includes("Confidence: "));
 });
 
-test("public API identifies the product as VIDH rather than its legacy service name", () => {
+test("public API identifies the product as Vishn rather than its legacy service name", () => {
   const proxy = readFileSync(join(root, "functions/api/[[path]].js"), "utf8");
-  assert.ok(proxy.includes('body.service = "vidh"'));
-  assert.ok(proxy.includes('body.engine_version.replace(/^sesha-/i, "vidh-")'));
-  assert.ok(proxy.includes("VIDH backend service binding is not configured."));
+  assert.ok(proxy.includes('body.service = "vishn"'));
+  assert.ok(proxy.includes('body.engine_version.replace(/^sesha-/i, "vishn-")'));
+  assert.ok(proxy.includes("Vishn backend service binding is not configured."));
   assert.ok(!proxy.includes("Sesha"));
 });
 

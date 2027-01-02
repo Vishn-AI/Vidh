@@ -1,6 +1,6 @@
-# VIDH (|v⟩)
+# Vishn — Business Operations Intelligence
 
-VIDH (|v⟩) is Vishn's business-operations intelligence system. The current public deployment focuses on read-only operational investigations: public website and financial-record analysis, freight invoice dispute review, and a new merchant order-exception review over user-supplied order exports. It coordinates ten registered specialist roles, persists investigation state in Durable Object SQLite, verifies source references and financial totals, and produces reports and human-review drafts. It is a functioning but bounded system; it is not yet a general-purpose assistant or an autonomous operator connected to live business systems.
+Vishn is a business-operations intelligence system. Its first commercial focus is evidence-backed receivables and invoice-exception review. The current public deployment focuses on read-only operational investigations: public website and financial-record analysis, freight invoice dispute review, and a new merchant order-exception review over user-supplied order exports. It coordinates ten registered specialist roles, persists investigation state in Durable Object SQLite, verifies source references and financial totals, and produces reports and human-review drafts. It is a functioning but bounded system; it is not yet a general-purpose assistant or an autonomous operator connected to live business systems.
 
 ## Run locally
 
@@ -13,7 +13,7 @@ npm run check
 npm start
 ```
 
-Open `http://127.0.0.1:4177`. Local state remains in `.vidh-data/state.json` unless `SESHA_DATA_DIR` is set; these storage identifiers are retained for deployment compatibility and are not product-facing names.
+Open `http://127.0.0.1:4177`. Local state remains in `.vishn-data/state.json` unless `SESHA_DATA_DIR` is set; these storage identifiers are retained for deployment compatibility and are not product-facing names.
 
 ## Continuous local company operator
 
@@ -84,6 +84,14 @@ The `/order-exceptions.html` workbench reviews merchant-supplied order JSON for 
 
 Configure `SESHA_EMAIL_API_KEY` and `SESHA_EMAIL_FROM` to enable Resend. A user must approve the exact proposal version and recipient. The content hash is checked before sending and an idempotency key is used. Provider acceptance is not proof of inbox delivery.
 
+## Commercial position and launch sequence
+
+The first offer to validate is a fixed-scope, read-only review of receivables or freight short-pay exceptions. The deliverable is a source-linked exception register, reconciled totals, missing-evidence list and reviewer-ready next steps. The buyer is a finance or operations lead with a recurring volume of unresolved exceptions. Do not claim recovered cash or time saved until the customer confirms those outcomes against its own records.
+
+A recurring subscription is justified only after Vishn can securely ingest the customer's records on a schedule, retain tenant-separated state, detect new exceptions, provide auditable reports and meet an agreed service level. Those integrations and production controls are not yet complete. A fixed-scope supervised evaluation is the honest first step; recurring operations is the expansion path, not a promise made before delivery.
+
+For any real customer engagement, contracts, payment collection, and access to customer financial data must be handled by an appropriately authorised adult or legal entity with suitable professional oversight. The public deployment remains a synthetic-data evaluation environment.
+
 ## Current limits
 
 - No verified user identity, production tenant isolation, role-based access control or independent security review is established. Treat the public deployment as a demonstration environment, not a confidential workspace.
@@ -104,7 +112,7 @@ Use synthetic records in the public evaluation deployment. Do not submit confide
 
 ## First customer pilot
 
-The original freight short-pay pilot scope is documented in [docs/first-pilot-offer.md](docs/first-pilot-offer.md). The concise first-customer offer, qualification questions, deliverables, acceptance measures and prospect message are in [docs/first-customer-pilot.md](docs/first-customer-pilot.md). The first engagement should evaluate one read-only workflow on synthetic records. Do not accept confidential production data until the identity, tenant-isolation, security and data-handling gates in [docs/production-readiness.md](docs/production-readiness.md) are met.
+The freight short-pay pilot scope is documented in [docs/first-pilot-offer.md](docs/first-pilot-offer.md). The concise first-customer offer, qualification questions, deliverables, acceptance measures and prospect message are in [docs/first-customer-pilot.md](docs/first-customer-pilot.md). The first engagement should evaluate one read-only workflow on synthetic records. Do not accept confidential production data until the identity, tenant-isolation, security and data-handling gates in [docs/production-readiness.md](docs/production-readiness.md) are met.
 
 ## Stage 1–2 receivables workbench
 
@@ -119,9 +127,9 @@ The mathematical methods are bounded decision procedures, not a trained general-
 
 ## Cloudflare production runtime
 
-The production Pages project serves `public/`. Requests under `/api/*` are routed through `functions/api/[[path]].js` to the `vidh-api` Worker using the `SESHA_API` service binding. The Worker uses a SQLite-backed Durable Object per anonymous browser session; a secure, HTTP-only session cookie separates workspaces. Its Durable Object alarm invokes the bundled Vishn model-free intelligence cycle every minute and advances only registered internal client-proposal work. The public API does not expose a shared global task store.
+The production Pages project serves `public/`. Requests under `/api/*` are routed through `functions/api/[[path]].js` to the `vishn-api` Worker using the `SESHA_API` service binding. The Worker uses a SQLite-backed Durable Object per anonymous browser session; a secure, HTTP-only session cookie separates workspaces. Its Durable Object alarm invokes the bundled Vishn model-free intelligence cycle every minute and advances only registered internal client-proposal work. The public API does not expose a shared global task store.
 
-The Worker entrypoint is `worker.js`; its portable business logic and the exact Vishn decision-engine modules used by the Worker are kept under `core/` and `engine/`. The Worker is deployed as `vidh-api` with a `STATE` Durable Object binding. Email delivery is disabled until `SESHA_EMAIL_API_KEY` and `SESHA_EMAIL_FROM` are configured as Worker secrets. External communication remains approval-gated.
+The Worker entrypoint is `worker.js`; its portable business logic and the exact Vishn decision-engine modules used by the Worker are kept under `core/` and `engine/`. The Worker is deployed as `vishn-api` with a `STATE` Durable Object binding. Email delivery is disabled until `SESHA_EMAIL_API_KEY` and `SESHA_EMAIL_FROM` are configured as Worker secrets. External communication remains approval-gated.
 
 This is still bounded operational autonomy, not arbitrary business-workflow execution. The current registered specialist chain handles client-proposal intake, requirement extraction, proposal drafting and independent verification. Receivables reconciliation is deterministic and operator-initiated; it does not modify accounting ledgers or contact customers.
 

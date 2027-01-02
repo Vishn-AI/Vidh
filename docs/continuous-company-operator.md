@@ -1,6 +1,6 @@
 # Continuous company operator
 
-The local Node runtime starts a bounded company-operations cycle at process startup and repeats it every 30 minutes by default. Override the interval with `VIDH_OPERATOR_INTERVAL_MS` (minimum 60 seconds). The runtime stores cycle reports and operational observations in the local JSON state file.
+The local Node runtime starts a bounded company-operations cycle at process startup and repeats it every 30 minutes by default. Override the interval with `VISHN_OPERATOR_INTERVAL_MS` (minimum 60 seconds). The runtime stores cycle reports and operational observations in the local JSON state file.
 
 ## Start
 
