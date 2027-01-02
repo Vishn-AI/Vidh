@@ -5,7 +5,7 @@ let selectedId = null, busy = false, refreshHandle = null, activeMode = "chat";
 async function api(path, options = {}) {
   const response = await fetch(path, { ...options, headers: { "content-type": "application/json", ...(options.headers || {}) } });
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || "VIDH could not complete that request.");
+  if (!response.ok) throw new Error(data.error || "Vishn could not complete that request.");
   return data;
 }
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -73,9 +73,9 @@ function message(role, content) {
   if(role==="user"){
     const bubble=document.createElement("div");bubble.className="user-bubble";bubble.textContent=content;node.append(bubble);
   }else{
-    const avatar=document.createElement("div");avatar.className="message-avatar vidh-avatar";avatar.setAttribute("aria-hidden","true");avatar.textContent="|v⟩";
+    const avatar=document.createElement("div");avatar.className="message-avatar vishn-avatar";avatar.setAttribute("aria-hidden","true");avatar.textContent="|v⟩";
     const body=document.createElement("div");body.className="message-body";
-    const label=document.createElement("div");label.className="assistant-label";label.textContent="VIDH";body.append(label);
+    const label=document.createElement("div");label.className="assistant-label";label.textContent="Vishn";body.append(label);
     renderAssistantContent(body, content);
     node.append(avatar,body);
   }
