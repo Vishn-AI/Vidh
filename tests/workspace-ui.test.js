@@ -38,8 +38,8 @@ test("assistant responses expose evidence, uncertainty and next steps", () => {
 
 test("public API identifies the product as Vishn rather than its legacy service name", () => {
   const proxy = readFileSync(join(root, "functions/api/[[path]].js"), "utf8");
-  assert.ok(proxy.includes('body.service = "vidh"'));
-  assert.ok(proxy.includes('body.engine_version.replace(/^sesha-/i, "vidh-")'));
+  assert.ok(proxy.includes('body.service = "vishn"'));
+  assert.ok(proxy.includes('body.engine_version.replace(/^sesha-/i, "vishn-")'));
   assert.ok(proxy.includes("Vishn backend service binding is not configured."));
   assert.ok(!proxy.includes("Sesha"));
 });
