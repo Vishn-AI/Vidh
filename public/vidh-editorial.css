@@ -1,4 +1,4 @@
-/* VIDH workspace — light, restrained, document-first interface. */
+/* Vishn workspace — light, restrained, document-first interface. */
 :root{color-scheme:light;--page:#faf9f6;--sidebar:#f4f2ed;--ink:#282722;--muted:#77736a;--faint:#a29d92;--line:#e7e3dc;--accent:#a56f52;--surface:#fff;--surface-raised:#fff;--surface-soft:#f5f2ec;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 html,body{background:var(--page)!important;color:var(--ink)!important;color-scheme:light!important}
 body{font-size:14px;line-height:1.6}
@@ -6,7 +6,7 @@ body{font-size:14px;line-height:1.6}
 .sidebar{background:#f5f3ee!important;border-right:1px solid #e9e5dd!important;padding:19px 14px 13px!important}
 .brand{gap:10px!important;font-size:21px!important;font-weight:550!important;letter-spacing:-.055em!important;color:#292720!important}
 .brand img{display:none!important}
-.brand .vidh-wordmark{font:550 22px/1 'Inter',sans-serif!important;letter-spacing:-.075em!important;color:#292720!important}
+.brand .vishn-wordmark{font:550 22px/1 'Inter',sans-serif!important;letter-spacing:-.075em!important;color:#292720!important}
 .new-task{height:42px!important;border:1px solid #ded9d0!important;background:#fff!important;border-radius:9px!important;font-size:12px!important;box-shadow:0 1px 2px rgba(25,22,17,.025)!important}
 .new-task:hover{background:#fbfaf7!important;border-color:#c9bdae!important}
 .side-section{margin-top:25px!important}
@@ -83,12 +83,12 @@ a:hover{color:#a56f52}
 @media(max-width:760px){.app-shell{grid-template-columns:minmax(0,1fr)!important}.sidebar{background:#f5f3ee!important}.main-panel,.conversation{background:#faf9f6!important}.chat-header{background:#faf9f6!important}.conversation{padding:24px 20px!important}.welcome{margin:48px auto 28px!important}.composer-wrap{width:calc(100% - 28px)!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-.vidh-avatar{font:500 17px/1 'Inter',sans-serif!important;letter-spacing:-.08em!important;color:#8f674e!important;background:#f0eae1!important}
-.header-product-name.vidh-wordmark{font:550 15px/1 'Inter',sans-serif!important;letter-spacing:-.075em!important;text-transform:lowercase!important}
+.vishn-avatar{font:500 17px/1 'Inter',sans-serif!important;letter-spacing:-.08em!important;color:#8f674e!important;background:#f0eae1!important}
+.header-product-name.vishn-wordmark{font:550 15px/1 'Inter',sans-serif!important;letter-spacing:-.075em!important;text-transform:lowercase!important}
 
 /* Production redeploy after SESHA_API service binding configuration. */
 
-/* VIDH workspace refresh — familiar conversational workflow, distinct visual identity. */
+/* Vishn workspace refresh — familiar conversational workflow, distinct visual identity. */
 :root{--page:#faf9f5;--sidebar:#f4f1e9;--ink:#25231f;--muted:#716b62;--line:#e6e1d7;--accent:#a56a4b;--surface:#fff;--serif:"Source Serif 4",Georgia,serif}
 body{background:var(--page)!important;color:var(--ink)!important}
 .app-shell{grid-template-columns:252px minmax(0,1fr)!important;background:var(--page)}
@@ -96,7 +96,7 @@ body{background:var(--page)!important;color:var(--ink)!important}
 .sidebar-top{height:42px;margin-bottom:24px}
 .brand{gap:9px!important;font:500 23px/1 var(--serif)!important;letter-spacing:-.055em!important}
 .brand img{display:block!important;width:26px;height:26px;opacity:.88}
-.brand .vidh-wordmark{font:500 22px/1 var(--serif)!important;letter-spacing:-.055em!important}
+.brand .vishn-wordmark{font:500 22px/1 var(--serif)!important;letter-spacing:-.055em!important}
 .new-task{height:42px!important;border:1px solid #ded8cc!important;border-radius:10px!important;background:#fbfaf7!important;font-size:12px!important}
 .new-task:hover{background:#fff!important;border-color:#bfb4a4!important}
 .side-section{margin-top:24px!important}
@@ -210,8 +210,8 @@ body{background:var(--page)!important;color:var(--ink)!important}
 .reply-next p{margin:5px 0 0!important;font:12px/1.6 var(--sans)!important;color:#51483e}
 .reply-limits{background:#faf8f4}
 .request-status{display:flex;align-items:center;gap:9px;width:fit-content;margin:0 auto 15px;padding:7px 12px;border:1px solid #e7e1d7;border-radius:999px;background:#fff;color:#857a6c;font:10px/1.4 var(--sans)}
-.request-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#b58a67;animation:vidh-pulse 1.1s ease-in-out infinite}
-@keyframes vidh-pulse{50%{opacity:.35;transform:scale(.8)}}
+.request-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#b58a67;animation:vishn-pulse 1.1s ease-in-out infinite}
+@keyframes vishn-pulse{50%{opacity:.35;transform:scale(.8)}}
 #prompt:disabled{opacity:.6}
 .work-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:18px 0 20px}
 .work-summary>div{padding:13px 14px;border:1px solid #e7e1d7;border-radius:10px;background:#fff;display:flex;flex-direction:column;gap:3px}
@@ -254,8 +254,8 @@ body{background:var(--page)!important;color:var(--ink)!important}
 .app-shell{grid-template-columns:248px minmax(0,1fr)!important;background:var(--page)!important}
 .sidebar{background:#f5f3ee!important;border-right:1px solid #e8e3da!important;padding:18px 13px 13px!important}
 .brand{gap:8px!important;font:550 16px/1 var(--sans)!important;letter-spacing:-.045em!important}
-.brand .vidh-mark,.header-product-mark{font:500 16px/1 var(--sans)!important;letter-spacing:-.12em!important;color:#967052!important}
-.brand .vidh-wordmark,.header-product-name.vidh-wordmark{font:600 14px/1 var(--sans)!important;letter-spacing:.055em!important;text-transform:uppercase!important;color:#302c25!important}
+.brand .vishn-mark,.header-product-mark{font:500 16px/1 var(--sans)!important;letter-spacing:-.12em!important;color:#967052!important}
+.brand .vishn-wordmark,.header-product-name.vishn-wordmark{font:600 14px/1 var(--sans)!important;letter-spacing:.055em!important;text-transform:uppercase!important;color:#302c25!important}
 .sidebar-top{margin-bottom:22px!important}
 .new-task{height:41px!important;border-radius:9px!important;background:#fff!important;border-color:#e2ddd4!important}
 .side-section{margin-top:23px!important}
@@ -266,7 +266,7 @@ body{background:var(--page)!important;color:var(--ink)!important}
 .chat-header{height:57px!important;flex-basis:57px!important;padding:0 32px!important;background:rgba(250,249,246,.96)!important;border-bottom:1px solid #ebe6dd!important}
 .header-product{gap:9px!important}
 .header-product-mark{font-size:15px!important}
-.header-product-name.vidh-wordmark{font-size:12px!important;letter-spacing:.08em!important}
+.header-product-name.vishn-wordmark{font-size:12px!important;letter-spacing:.08em!important}
 .header-context{font-size:12px!important;color:#766f64!important}
 .workspace-tag{font-size:10px!important;color:#837b70!important}
 .workspace-safety{background:#f1eee7!important;border-bottom:1px solid #e6e0d5!important;color:#71685d!important;font-size:10px!important}
