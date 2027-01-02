@@ -18,7 +18,7 @@ test("Vishn exposes working chat, create, upload, work and search modes", () => 
   assert.ok(html.includes("Import records"));
   assert.ok(html.includes("RECENT WORK"));
   assert.ok(html.includes("|v⟩"));
-  assert.ok(html.includes('class="vidh-wordmark">Vishn</span>'));
+  assert.ok(html.includes('class="vishn-wordmark">Vishn</span>'));
   assert.ok(app.includes('api("/api/responsibilities")'));
   assert.ok(app.includes('api("/api/activity")'));
 });
